@@ -1,26 +1,15 @@
+/*
+  Global stylesheet.
+  This is the ONLY CSS file imported in the app (see app/layout.js).
+  All other CSS files live in /styles and are imported here.
+
+  Import order matters: Tailwind first, then theme tokens, then our own classes.
+  When you add a new file in /styles, import it below.
+*/
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@import "../styles/theme.css";
+@import "../styles/base.css";
+@import "../styles/layout.css";
+@import "../styles/typography.css";
+@import "../styles/buttons.css";

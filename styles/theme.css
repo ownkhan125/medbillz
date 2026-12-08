@@ -1,0 +1,29 @@
+/*
+  Theme tokens: colors and fonts for the whole website.
+
+  Every token here also becomes a Tailwind class automatically:
+    --color-primary  ->  bg-primary, text-primary, border-primary
+    --font-sans      ->  font-sans
+
+  The color values below are neutral placeholders.
+  Replace them with the brand colors when the theme is ready.
+*/
+
+/* Fonts come from next/font in app/layout.js, so they use `inline`. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@theme {
+  /* Page */
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --color-muted: #52525b;
+  --color-surface: #f4f4f5;
+  --color-border: #e4e4e7;
+
+  /* Brand */
+  --color-primary: #171717;
+  --color-primary-hover: #383838;
+  --color-primary-foreground: #ffffff;
+}

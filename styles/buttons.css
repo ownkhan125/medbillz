@@ -1,0 +1,48 @@
+/*
+  Button styles. Used by <Button />.
+  `.btn` is the shared base; add one variant class next to it.
+*/
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Primary */
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  /* Outline */
+  .btn-outline {
+    border-color: var(--color-border);
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-surface);
+  }
+}

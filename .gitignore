@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/.agents/skills/*/node_modules
+/.claude/skills/*/node_modules
 /.pnp
 .pnp.*
 .yarn/*

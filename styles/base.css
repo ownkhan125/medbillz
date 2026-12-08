@@ -1,0 +1,11 @@
+/*
+  Base styles for plain HTML elements.
+  Tailwind already resets browser defaults, so keep this file small.
+*/
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
