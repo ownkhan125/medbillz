@@ -1,0 +1,225 @@
+/*
+  How we work panel: <StepFlow /> + <StepItem />.
+
+  - .process-split    split screen: pinned aside (left) + steps (right)
+  - .process-steps    the vertical line; ::before is the grey track,
+                      ::after the lime fill. --line-start and --line-length
+                      are measured by <StepFlow />, --line (0 to 1) is set
+                      while you scroll.
+  - .process-step     bullet on the line, big number, title + label, text
+
+  Without motion everything shows in its finished state. The "before" look
+  (hidden step, empty line) is at the bottom, for motion only.
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Split screen ---------- */
+
+  .process-split {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  /* Starts at the top, so the pin can move it (otherwise it fills the row). */
+  .process-aside {
+    align-self: start;
+  }
+
+  /* ---------- Step line ---------- */
+
+  .process-steps {
+    --line: 1;
+    position: relative;
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .process-steps::before,
+  .process-steps::after {
+    content: "";
+    position: absolute;
+    top: var(--line-start, 1.25rem);
+    left: calc(0.625rem - 1px);
+    width: 2px;
+    height: var(--line-length, calc(100% - 2.5rem));
+    background-color: var(--color-border);
+  }
+
+  .process-steps::after {
+    background-color: var(--color-accent);
+    transform: scaleY(var(--line));
+    transform-origin: top;
+  }
+
+  /* ---------- Step ---------- */
+
+  .process-step {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 2.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .process-step:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Sits on the line, centred on the first line of the number. */
+  .process-step-bullet {
+    position: absolute;
+    top: 0.625rem;
+    left: 0;
+    z-index: 1;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+
+  .process-step-number {
+    font-family: var(--font-sans);
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    color: var(--color-heading);
+  }
+
+  .process-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 34rem;
+  }
+
+  .process-step-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .process-step-label {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent-soft);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-accent-foreground);
+  }
+
+  /* Tablet (md) */
+  @media (min-width: 768px) {
+    .process-step {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-left: 3.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .process-step-number {
+      font-size: 3.5rem;
+    }
+
+    .process-step-bullet {
+      top: 1.125rem;
+    }
+
+    .process-step-body {
+      padding-top: 0.5rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .process-split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 5rem;
+    }
+
+    .process-steps {
+      padding-top: 0.5rem;
+    }
+
+    .process-step {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 2rem;
+      padding-left: 4rem;
+      padding-bottom: 6rem;
+    }
+
+    .process-step-number {
+      font-size: 4.5rem;
+    }
+
+    .process-step-bullet {
+      top: 1.625rem;
+    }
+
+    .process-step-body {
+      padding-top: 0.875rem;
+    }
+  }
+
+  /* Large desktop (xl) */
+  @media (min-width: 1280px) {
+    .process-split {
+      gap: 8rem;
+    }
+  }
+
+  /* Motion allowed: the line starts empty and each step waits for its bullet. */
+  @media (prefers-reduced-motion: no-preference) {
+    .process-steps {
+      --line: 0;
+    }
+
+    .process-step-bullet {
+      border-color: var(--color-border);
+      background-color: var(--color-surface);
+      transition:
+        background-color 300ms,
+        border-color 300ms,
+        scale 300ms;
+    }
+
+    .process-step.is-active .process-step-bullet {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+      scale: 1.15;
+    }
+
+    .process-step-number,
+    .process-step-title,
+    .process-step-text {
+      opacity: 0;
+      translate: 0 1rem;
+      transition:
+        opacity 450ms ease-out,
+        translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .process-step-title {
+      transition-delay: 40ms;
+    }
+
+    .process-step-text {
+      transition-delay: 80ms;
+    }
+
+    .process-step.is-active .process-step-number,
+    .process-step.is-active .process-step-title,
+    .process-step.is-active .process-step-text {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

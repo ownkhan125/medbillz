@@ -3,13 +3,26 @@
   This is the ONLY CSS file imported in the app (see app/layout.js).
   All other CSS files live in /styles and are imported here.
 
-  Import order matters: Tailwind first, then theme tokens, then our own classes.
+  Import order matters: Tailwind first, then theme tokens, then text and
+  button classes, then layout and component files (so they can restyle
+  a heading or eyebrow inside them).
   When you add a new file in /styles, import it below.
 */
 @import "tailwindcss";
 
 @import "../styles/theme.css";
 @import "../styles/base.css";
-@import "../styles/layout.css";
 @import "../styles/typography.css";
 @import "../styles/buttons.css";
+@import "../styles/layout.css";
+@import "../styles/panels.css";
+@import "../styles/navigation.css";
+@import "../styles/track.css";
+@import "../styles/accordion.css";
+@import "../styles/hero.css";
+@import "../styles/results.css";
+@import "../styles/services.css";
+@import "../styles/process.css";
+@import "../styles/people.css";
+@import "../styles/audit.css";
+@import "../styles/animations.css";

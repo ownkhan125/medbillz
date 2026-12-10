@@ -5,83 +5,123 @@
   Mobile styles first. Bigger screens are at the bottom of the file.
 */
 @layer components {
-  /* Headings */
+  /* Headings – shared styles */
+  .heading-1,
+  .heading-2,
+  .heading-3,
+  .heading-4,
+  .heading-5 {
+    color: var(--color-heading);
+    letter-spacing: -0.025em;
+  }
+
+  /* Page title */
   .heading-1 {
-    font-size: 1.875rem;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: 2.25rem;
+    line-height: 1.08;
+    font-weight: 900;
   }
 
+  /* Section title */
   .heading-2 {
-    font-size: 1.5rem;
-    line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 1.875rem;
+    line-height: 1.1;
+    font-weight: 900;
   }
 
+  /* Title inside text pages */
   .heading-3 {
-    font-size: 1.25rem;
-    line-height: 1.3;
-    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 800;
   }
 
+  /* Small block title */
   .heading-4 {
-    font-size: 1.125rem;
-    line-height: 1.4;
-    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  /* Card title, question title */
+  .heading-5 {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 800;
+  }
+
+  /* Italic serif words inside a heading: <span className="heading-accent"> */
+  .heading-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: color-mix(in srgb, var(--color-heading) 80%, transparent);
+  }
+
+  /* Small uppercase label above a heading */
+  .eyebrow {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-muted);
   }
 
   /* Paragraphs */
   .lead-text {
-    font-size: 1.125rem;
-    line-height: 1.75;
-    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.625;
+    color: color-mix(in srgb, var(--color-foreground) 80%, transparent);
   }
 
   .body-text {
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.625;
+    color: color-mix(in srgb, var(--color-foreground) 90%, transparent);
   }
 
   .small-text {
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: 0.75rem;
+    line-height: 1.625;
     color: var(--color-muted);
   }
 
-  /* Tablet (md) */
-  @media (min-width: 768px) {
-    .heading-1 {
-      font-size: 2.25rem;
-    }
-
-    .heading-2 {
-      font-size: 1.875rem;
-    }
-
-    .heading-3 {
-      font-size: 1.5rem;
-    }
-
-    .heading-4 {
-      font-size: 1.25rem;
-    }
-
-    .lead-text {
-      font-size: 1.25rem;
-    }
-  }
-
-  /* Desktop (lg) */
-  @media (min-width: 1024px) {
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
     .heading-1 {
       font-size: 3rem;
     }
 
     .heading-2 {
       font-size: 2.25rem;
+    }
+
+    .heading-3 {
+      font-size: 1.875rem;
+    }
+
+    .heading-4 {
+      font-size: 1.5rem;
+    }
+
+    .lead-text {
+      font-size: 1.125rem;
+    }
+
+    .body-text {
+      font-size: 1rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .heading-1 {
+      font-size: 3.75rem;
+    }
+
+    .heading-2 {
+      font-size: 3rem;
     }
   }
 }

@@ -1,29 +1,154 @@
 /*
-  Theme tokens: colors and fonts for the whole website.
+  Theme: fonts, colors, radius, shadows and the paper texture for the whole
+  website.
+  All values are taken from the live website (medbillz.org) and the logo.
 
-  Every token here also becomes a Tailwind class automatically:
-    --color-primary  ->  bg-primary, text-primary, border-primary
-    --font-sans      ->  font-sans
+  The color system has 2 levels:
 
-  The color values below are neutral placeholders.
-  Replace them with the brand colors when the theme is ready.
+  1. PALETTE  – the raw brand colors (navy, lime, neutral), each in steps
+                from 50 (lightest) to 950 (darkest).
+                To change the brand colors, change ONLY these values.
+
+  2. ROLES    – what a color is used for (primary, accent, border, ...).
+                Each role points to a palette color.
+                Components and CSS classes use ONLY these roles.
+
+  Every token also becomes a Tailwind class automatically:
+    --color-primary   ->  bg-primary, text-primary, border-primary
+    --color-navy-100  ->  bg-navy-100, text-navy-100
+    --radius-2xl      ->  rounded-2xl
+    --shadow-elegant  ->  shadow-elegant
+    --font-serif      ->  font-serif
+
+  Tailwind's default colors (red, blue, gray, ...) are turned off on purpose,
+  so only the colors in this file can be used.
+
+  `static` keeps every value in the final CSS, even when no class uses it yet,
+  so var(--color-...) always works.
 */
 
-/* Fonts come from next/font in app/layout.js, so they use `inline`. */
+/* FONTS – loaded with next/font in app/layout.js */
 @theme inline {
-  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 }
 
-@theme {
-  /* Page */
-  --color-background: #ffffff;
-  --color-foreground: #171717;
-  --color-muted: #52525b;
-  --color-surface: #f4f4f5;
-  --color-border: #e4e4e7;
+/* 1. PALETTE */
+@theme static {
+  /* Turn off Tailwind's default colors */
+  --color-*: initial;
 
-  /* Brand */
-  --color-primary: #171717;
-  --color-primary-hover: #383838;
-  --color-primary-foreground: #ffffff;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Navy – main brand color (logo text). Logo color = 800 */
+  --color-navy-50: #f2f5ff;
+  --color-navy-100: #e1e7fd;
+  --color-navy-200: #c5cff6;
+  --color-navy-300: #a0aee8;
+  --color-navy-400: #7583cc;
+  --color-navy-500: #4f5ca7;
+  --color-navy-600: #384288;
+  --color-navy-700: #2b3363;
+  --color-navy-800: #1b1f55;
+  --color-navy-900: #0e113e;
+  --color-navy-950: #0d0f28;
+
+  /* Lime – accent brand color (logo cross). Logo color = 400 */
+  --color-lime-50: #f0f6e9;
+  --color-lime-100: #eaf9cd;
+  --color-lime-200: #dff1b6;
+  --color-lime-300: #c8ec6b;
+  --color-lime-400: #b2dd00;
+  --color-lime-500: #98bc00;
+  --color-lime-600: #759400;
+  --color-lime-700: #566e00;
+  --color-lime-800: #3e5000;
+  --color-lime-900: #2e3b01;
+  --color-lime-950: #161e02;
+
+  /* Neutral – cool gray for text, borders and light backgrounds */
+  --color-neutral-50: #f9fcfe;
+  --color-neutral-100: #eef5fa;
+  --color-neutral-200: #dae7f0;
+  --color-neutral-300: #c7d2de;
+  --color-neutral-400: #96a3b1;
+  --color-neutral-500: #738292;
+  --color-neutral-600: #596475;
+  --color-neutral-700: #39495a;
+  --color-neutral-800: #1e2f41;
+  --color-neutral-900: #0e1b2d;
+  --color-neutral-950: #030e1c;
+
+  /* Red – only for errors */
+  --color-red-500: #df202e;
+}
+
+/* 2. ROLES */
+@theme static {
+  /* Page */
+  --color-background: var(--color-neutral-50);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-neutral-100);
+  --color-border: var(--color-neutral-200);
+  --color-border-subtle: color-mix(in srgb, var(--color-black) 8%, transparent);
+
+  /* Text */
+  --color-heading: var(--color-navy-800);
+  --color-foreground: var(--color-neutral-900);
+  --color-muted: var(--color-neutral-600);
+
+  /* Primary – main buttons, links, dark brand areas */
+  --color-primary: var(--color-navy-800);
+  --color-primary-hover: var(--color-navy-900);
+  --color-primary-foreground: var(--color-white);
+
+  /* Accent – highlight buttons, icons, badges, small details */
+  --color-accent: var(--color-lime-400);
+  --color-accent-hover: var(--color-lime-500);
+  --color-accent-foreground: var(--color-navy-900);
+  --color-accent-soft: var(--color-lime-50);
+
+  /* Inverse – dark sections such as the footer */
+  --color-inverse: var(--color-navy-950);
+  --color-inverse-foreground: var(--color-white);
+  --color-inverse-muted: color-mix(in srgb, var(--color-white) 70%, transparent);
+  --color-inverse-border: color-mix(in srgb, var(--color-white) 10%, transparent);
+
+  /* Focus ring and error */
+  --color-ring: var(--color-lime-400);
+  --color-danger: var(--color-red-500);
+  --color-danger-foreground: var(--color-white);
+}
+
+/* RADIUS – rounded-sm ... rounded-3xl */
+@theme static {
+  --radius-sm: 0.625rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.375rem;
+  --radius-3xl: 1.625rem;
+}
+
+/* SHADOWS – extra brand shadows (Tailwind's shadow-sm ... shadow-2xl stay) */
+@theme static {
+  --shadow-elegant:
+    0 2px 8px -2px color-mix(in srgb, var(--color-navy-800) 10%, transparent),
+    0 24px 64px -24px color-mix(in srgb, var(--color-navy-800) 22%, transparent);
+}
+
+/*
+  PAPER TEXTURE
+  A very light noise (about 3% dark grain) that tiles without seams, so light
+  backgrounds look like paper instead of flat screen color. It is set once on
+  the page background (.site-main in styles/layout.css), so every light
+  section shares it. Dark (inverse) areas stay solid.
+  Use in CSS: background-image: var(--texture-paper);
+*/
+:root {
+  --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
 }

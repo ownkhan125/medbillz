@@ -1,0 +1,158 @@
+/*
+  Panels and the panel deck of the home page.
+
+  - <Panel tone="light | surface | dark | accent" />   .panel, .panel-<tone>
+  - <StackDeck />                                       .stack-deck
+  - <SectionHeader />                                   .section-header
+
+  A tone maps the color roles to fit its background, so everything inside
+  (headings, text, borders, Tailwind role classes) adapts by itself.
+  Extra panel colors for section CSS:
+    --panel-eyebrow   color of small labels above headings
+    --panel-card      fill for a card or tile that sits on the panel
+    --panel-line      thin lines and dividers
+
+  The darkening of a covered panel (--panel-shade, 0 to 0.35) is set by
+  <StackDeck /> while the next panel slides over it.
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Panel ---------- */
+
+  /* z-index 0 gives every panel its own layer: later panels lie on top. */
+  .panel {
+    position: relative;
+    z-index: 0;
+    padding-block: 4rem;
+    border-radius: 1.5rem 1.5rem 0 0;
+    overflow: clip;
+  }
+
+  /* Dark layer that StackDeck fades in while the panel is covered. */
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: inherit;
+    background-color: var(--color-inverse);
+    opacity: var(--panel-shade, 0);
+    pointer-events: none;
+  }
+
+  /* ---------- Tones ---------- */
+
+  .panel-light {
+    --panel-eyebrow: var(--color-muted);
+    --panel-card: var(--color-surface);
+    --panel-line: var(--color-border);
+    background-color: var(--color-background);
+    background-image: var(--texture-paper);
+  }
+
+  .panel-surface {
+    --panel-eyebrow: var(--color-muted);
+    --panel-card: var(--color-surface-muted);
+    --panel-line: var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .panel-dark {
+    --color-heading: var(--color-inverse-foreground);
+    --color-foreground: var(--color-inverse-foreground);
+    --color-muted: var(--color-inverse-muted);
+    --color-border: var(--color-inverse-border);
+    --color-border-subtle: var(--color-inverse-border);
+    --panel-eyebrow: var(--color-accent);
+    --panel-card: color-mix(in srgb, var(--color-inverse-foreground) 6%, transparent);
+    --panel-line: var(--color-inverse-border);
+    background-color: var(--color-inverse);
+    color: var(--color-inverse-foreground);
+  }
+
+  .panel-accent {
+    --color-heading: var(--color-accent-foreground);
+    --color-foreground: var(--color-accent-foreground);
+    --color-muted: color-mix(in srgb, var(--color-accent-foreground) 75%, transparent);
+    --color-border: color-mix(in srgb, var(--color-accent-foreground) 18%, transparent);
+    --color-border-subtle: color-mix(in srgb, var(--color-accent-foreground) 10%, transparent);
+    --panel-eyebrow: var(--color-accent-foreground);
+    --panel-card: color-mix(in srgb, var(--color-surface) 35%, transparent);
+    --panel-line: color-mix(in srgb, var(--color-accent-foreground) 18%, transparent);
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* ---------- Deck ---------- */
+
+  /*
+    Each panel slides a little over the one before it. The rules use
+    ".stack-deck > *" because StackDeck wraps pinned panels in a pin-spacer.
+  */
+  .stack-deck {
+    --panel-overlap: 1.5rem;
+  }
+
+  .stack-deck > * + * {
+    margin-top: calc(var(--panel-overlap) * -1);
+  }
+
+  .stack-deck .panel {
+    padding-bottom: calc(4rem + var(--panel-overlap));
+  }
+
+  .stack-deck > .panel:last-child {
+    padding-bottom: 4rem;
+  }
+
+  /* ---------- Section header ---------- */
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .section-header-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .section-header-eyebrow {
+    color: var(--panel-eyebrow, var(--color-muted));
+  }
+
+  .section-header .heading-2 {
+    max-width: 20ch;
+  }
+
+  .section-header-text {
+    max-width: 40rem;
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .panel {
+      padding-block: 7rem;
+      border-radius: 2.5rem 2.5rem 0 0;
+    }
+
+    .stack-deck {
+      --panel-overlap: 2.5rem;
+    }
+
+    .stack-deck .panel {
+      padding-bottom: calc(7rem + var(--panel-overlap));
+    }
+
+    .stack-deck > .panel:last-child {
+      padding-bottom: 7rem;
+    }
+
+    .section-header {
+      gap: 1.5rem;
+    }
+  }
+}

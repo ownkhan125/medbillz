@@ -1,0 +1,292 @@
+/*
+  Horizontal track and the case study cards on it (more results panel).
+  Used by components/ui/HorizontalTrack.jsx and
+  components/sections/home/more-results/CaseStudyCard.jsx
+  and components/ui/Stat.jsx.
+
+  Mobile and tablet: the cards stack, lined up with the page container.
+  Desktop: the cards sit in one row that runs past the right edge of the
+  screen. With motion allowed the row moves while the visitor scrolls and a
+  thin bar under it fills up; with reduced motion it scrolls sideways.
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Stat (big number + label, components/ui/Stat.jsx) ---------- */
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: var(--color-heading);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  /* ---------- Track ---------- */
+
+  .h-track {
+    position: relative;
+  }
+
+  .h-track-rail {
+    display: grid;
+    gap: 1rem;
+    padding-inline: 1rem;
+  }
+
+  /* Every card in a row gets the same height. */
+  .h-track-item {
+    display: flex;
+  }
+
+  .h-track-item > * {
+    flex: auto;
+  }
+
+  /* The progress bar only shows while the track moves (desktop, motion allowed). */
+  .h-track-bar {
+    display: none;
+  }
+
+  /* ---------- Case study card ---------- */
+
+  .result-card {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--panel-line, var(--color-border));
+    border-radius: var(--radius-3xl);
+    background-color: var(--panel-card, var(--color-surface));
+  }
+
+  .result-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .result-card-specialty {
+    color: var(--panel-eyebrow, var(--color-muted));
+  }
+
+  .result-card-title {
+    max-width: 16ch;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: var(--color-heading);
+  }
+
+  .result-card-story {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  /* min-height makes the tap area 44px high. */
+  .result-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .result-card-link svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--panel-eyebrow, var(--color-primary));
+    transition: translate 0.2s ease;
+  }
+
+  .result-card-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .result-card-link:hover svg {
+    translate: 0.125rem -0.125rem;
+  }
+
+  /* Phones: one number per row, value on the left, label on the right. */
+  .result-card-stats {
+    display: grid;
+  }
+
+  .result-card-stats .stat {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--panel-line, var(--color-border));
+  }
+
+  .result-card-stats .stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .result-card-stats .stat-label {
+    font-size: 0.8125rem;
+    text-align: right;
+  }
+
+  /* The first number is the headline result of the case. */
+  .result-card-stats .stat:first-child .stat-value {
+    color: var(--panel-eyebrow, var(--color-heading));
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .h-track-rail {
+      gap: 1.5rem;
+      padding-inline: 2rem;
+    }
+
+    .result-card {
+      padding: 2rem;
+    }
+
+    .result-card-title {
+      font-size: 2.25rem;
+    }
+
+    /* Three numbers side by side, split by thin lines. */
+    .result-card-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--panel-line, var(--color-border));
+    }
+
+    .result-card-stats .stat {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 0;
+      border-left: 1px solid var(--panel-line, var(--color-border));
+    }
+
+    .result-card-stats .stat:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    /* Long values such as "Claim-by-claim" may wrap after a hyphen. */
+    .result-card-stats .stat-value {
+      white-space: normal;
+    }
+
+    .result-card-stats .stat-label {
+      text-align: left;
+    }
+  }
+
+  /* Tablet (md) */
+  @media (min-width: 768px) {
+    .result-card {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+      column-gap: 3rem;
+      row-gap: 2.5rem;
+      padding: 2.5rem;
+    }
+
+    .result-card-story {
+      justify-content: flex-end;
+    }
+
+    .result-card-stats {
+      grid-column: 1 / -1;
+    }
+
+    .result-card-stats .stat-value {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .h-track {
+      overflow-x: auto;
+    }
+
+    /* The first card lines up with the page container (80rem wide). */
+    .h-track-rail {
+      display: flex;
+      width: max-content;
+      gap: 2rem;
+      padding-inline: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+    }
+
+    .h-track-item {
+      flex: none;
+    }
+
+    .result-card {
+      width: min(62rem, 80vw);
+      padding: 3rem;
+    }
+
+    .result-card-title {
+      font-size: 2.5rem;
+    }
+
+    .result-card-stats .stat {
+      padding-top: 2rem;
+    }
+
+    .result-card-stats .stat-value {
+      font-size: 2.5rem;
+    }
+  }
+
+  /* Wide desktop (xl) */
+  @media (min-width: 1280px) {
+    .result-card-title {
+      font-size: 3rem;
+    }
+
+    .result-card-stats .stat-value {
+      font-size: 3rem;
+    }
+  }
+
+  /* Desktop (lg), motion allowed: the row moves with scroll instead of scrolling sideways */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .h-track {
+      overflow-x: clip;
+    }
+
+    .h-track-bar {
+      display: block;
+      height: 2px;
+      margin: 2.5rem max(2rem, calc((100% - 80rem) / 2 + 2rem)) 0;
+      background-color: var(--panel-line, var(--color-border));
+    }
+
+    /* Before the scroll starts the bar is empty; HorizontalTrack fills it. */
+    .h-track-progress {
+      height: 100%;
+      background-color: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+  }
+}

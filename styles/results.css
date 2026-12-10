@@ -1,0 +1,808 @@
+/*
+  Results panel (dark): chapter index, case study timeline, weekly report and
+  denial analytics. Components: components/sections/home/results/.
+
+  The panel is dark, so the color roles are already mapped by .panel-dark
+  (heading and foreground are white, muted and border are light).
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Chapters and chapter index ---------- */
+
+  .results-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* Stays above the chapters while it is pinned (below the panel shade). */
+  .chapter-index {
+    position: relative;
+    z-index: 10;
+  }
+
+  .chapter-index-list {
+    display: grid;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .chapter-link {
+    position: relative;
+    display: block;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--panel-line);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    transition:
+      color 200ms,
+      background-color 200ms;
+  }
+
+  .chapter-link:hover,
+  .chapter-link.is-active {
+    color: var(--color-heading);
+  }
+
+  .chapter-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* How far you are in the chapter (--progress 0 to 1, set while scrolling). */
+  .chapter-link-progress {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+
+  .results-chapter + .results-chapter {
+    margin-top: 5rem;
+    padding-top: 5rem;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .case-study-eyebrow,
+  .weekly-eyebrow,
+  .analytics-eyebrow {
+    color: var(--panel-eyebrow);
+  }
+
+  /* ---------- Case study ---------- */
+
+  .case-study-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .case-study-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .case-study-finding {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background-color: var(--panel-card);
+  }
+
+  /* The "screen" with the live counter. */
+  .case-monitor {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-3xl);
+    background-color: var(--panel-card);
+  }
+
+  .case-monitor-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .case-monitor-month {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .case-monitor-counter {
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+  }
+
+  .case-monitor-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stat-pop {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.875rem;
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-xl);
+  }
+
+  .stat-pop-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+  }
+
+  .stat-pop-label {
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  /* The month track. --playhead (0 to 1) moves the lime line; it starts on July. */
+  .case-timeline {
+    --playhead: 0.65;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin-top: 2rem;
+    padding: 0.75rem;
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-xl);
+  }
+
+  .case-timeline-playhead {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: calc(0.75rem + var(--playhead) * (100% - 1.5rem));
+    z-index: 1;
+    width: 2px;
+    background-color: var(--color-accent);
+  }
+
+  .case-timeline-caption {
+    margin-top: 0.75rem;
+  }
+
+  .timeline-month {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.375rem 0.25rem;
+    border-radius: var(--radius-sm);
+    transition: background-color 200ms;
+  }
+
+  .timeline-month-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .timeline-wave {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 4rem;
+  }
+
+  .timeline-wave span {
+    flex: 1;
+    min-height: 2px;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--color-foreground) 16%, transparent);
+    transition: background-color 200ms;
+  }
+
+  /* Small screens show every other bar, so the bars stay readable. */
+  .timeline-wave span:nth-child(even) {
+    display: none;
+  }
+
+  .timeline-month.is-past .timeline-wave span {
+    background-color: var(--color-accent);
+  }
+
+  .timeline-month-previous.is-past .timeline-wave span {
+    background-color: color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  }
+
+  .timeline-month.is-current {
+    background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+
+  .timeline-month.is-current .timeline-wave span {
+    background-color: var(--color-heading);
+  }
+
+  .timeline-month.is-current .timeline-month-label {
+    color: var(--color-heading);
+  }
+
+  /* ---------- Weekly report ---------- */
+
+  .weekly {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  /* align-self: start lets the column move while it is pinned. */
+  .weekly-aside {
+    align-self: start;
+  }
+
+  .weekly-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 30rem;
+  }
+
+  .weekly-footnote {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  /* Column names, shown from tablet when the rows are in columns. */
+  .weekly-head {
+    display: none;
+  }
+
+  .weekly-rows {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .weekly-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "claim result"
+      "note note";
+    gap: 0.75rem 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-2xl);
+    background-color: var(--panel-card);
+    transition:
+      border-color 250ms,
+      background-color 250ms;
+  }
+
+  /* The row in the reading line. */
+  .weekly-row.is-current {
+    border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  }
+
+  .weekly-row-claim {
+    grid-area: claim;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .weekly-row-id {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .weekly-row-cpt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .weekly-row-note {
+    grid-area: note;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-foreground) 85%, transparent);
+  }
+
+  .weekly-row-result {
+    grid-area: result;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .weekly-row-balance {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+  }
+
+  .claim-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .claim-status-paid {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .claim-status-progress {
+    border-color: color-mix(in srgb, var(--color-foreground) 25%, transparent);
+    color: var(--color-heading);
+  }
+
+  .claim-status-action {
+    background-color: color-mix(in srgb, var(--color-danger) 22%, transparent);
+    color: var(--color-heading);
+  }
+
+  .claim-status-action::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--color-danger);
+  }
+
+  /* ---------- Denial analytics bento ---------- */
+
+  .analytics-bento {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .analytics-lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  /* --fill (0 to 1) fills the charts; set while the card scrolls in. */
+  .analytics-tile {
+    --fill: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius-3xl);
+    background-color: var(--panel-card);
+  }
+
+  .analytics-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+  }
+
+  .analytics-figure-caption {
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+
+  .analytics-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .analytics-note {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--panel-line);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-foreground) 80%, transparent);
+  }
+
+  .analytics-note strong {
+    color: var(--color-heading);
+  }
+
+  .analytics-source {
+    margin-top: 1.5rem;
+  }
+
+  /* Chart colors: one lime ramp on the dark panel, strongest first. */
+  .waffle-square {
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+    opacity: clamp(0.15, calc(var(--fill) * 100 - var(--i)), 1);
+  }
+
+  .chart-tone-1 {
+    background-color: var(--color-accent);
+  }
+
+  .chart-tone-2 {
+    background-color: color-mix(in srgb, var(--color-accent) 62%, var(--color-inverse));
+  }
+
+  .chart-tone-3 {
+    background-color: color-mix(in srgb, var(--color-accent) 34%, var(--color-inverse));
+  }
+
+  .chart-tone-4 {
+    background-color: color-mix(in srgb, var(--color-inverse-foreground) 28%, var(--color-inverse));
+  }
+
+  /* One bar split into shares, revealed from the left. */
+  .stack-bar {
+    display: flex;
+    gap: 2px;
+    height: 3rem;
+    clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0 round var(--radius-md));
+  }
+
+  .stack-bar-part {
+    flex: var(--size) 1 0;
+    min-width: 3px;
+    border-radius: 4px;
+  }
+
+  .chart-keys {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .chart-key {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--panel-line);
+    font-size: 0.8125rem;
+  }
+
+  .chart-key-swatch {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+  }
+
+  .chart-key-value,
+  .meter-bar-value,
+  .code-column-pay {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+  }
+
+  .meter-bars {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .meter-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .meter-bar-track {
+    grid-column: 1 / -1;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  }
+
+  .meter-bar-fill {
+    display: block;
+    width: calc(var(--size) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--color-accent);
+    transform: scaleX(var(--fill));
+    transform-origin: left;
+  }
+
+  .code-columns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .code-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .code-column-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 7rem;
+    border-bottom: 1px solid var(--panel-line);
+  }
+
+  .code-column-bar {
+    width: 100%;
+    height: calc(var(--size) * 100%);
+    border-radius: 4px 4px 0 0;
+    background-color: var(--color-accent);
+    transform: scaleY(var(--fill));
+    transform-origin: bottom;
+  }
+
+  .code-column-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .analytics-waffle {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .waffle-chart {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    max-width: 12rem;
+    aspect-ratio: 1;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .case-monitor-counter {
+      font-size: 4rem;
+    }
+
+    .timeline-month-label {
+      font-size: 0.75rem;
+    }
+
+    .timeline-wave {
+      height: 5rem;
+    }
+
+    .timeline-wave span:nth-child(even) {
+      display: block;
+    }
+
+    .analytics-figure {
+      font-size: 3.5rem;
+    }
+
+    .analytics-waffle {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+
+  /* Tablet (md) */
+  @media (min-width: 768px) {
+    .weekly-head {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr) 9rem;
+      gap: 1.5rem;
+      margin-bottom: 0.75rem;
+      padding: 0 1.5rem 0.75rem;
+      border-bottom: 1px solid var(--panel-line);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .weekly-head-result {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .weekly-row {
+      grid-template-columns: 8.5rem minmax(0, 1fr) 9rem;
+      grid-template-areas: "claim note result";
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .analytics-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+    }
+
+    .analytics-lead,
+    .analytics-tile-causes,
+    .analytics-tile-codes {
+      grid-column: 1 / -1;
+    }
+
+    .stack-bar {
+      height: 3.5rem;
+    }
+
+    .analytics-tile-causes .chart-keys {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .results-chapters {
+      gap: 3.5rem;
+    }
+
+    /* The index becomes one pill row with a solid fill, so chapters slide under it. */
+    .chapter-index {
+      align-self: flex-start;
+      padding: 0.375rem;
+      border: 1px solid var(--panel-line);
+      border-radius: 9999px;
+      background-color: var(--color-inverse);
+    }
+
+    .chapter-index-list {
+      display: flex;
+      gap: 0.25rem;
+      border-top: 0;
+    }
+
+    .chapter-link {
+      padding: 0.625rem 1.25rem;
+      border-bottom: 0;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .chapter-link.is-active {
+      background-color: color-mix(in srgb, var(--color-inverse-foreground) 10%, transparent);
+    }
+
+    .chapter-link-progress {
+      bottom: 0.3rem;
+      left: 1.25rem;
+      width: calc(100% - 2.5rem);
+    }
+
+    .results-chapter + .results-chapter {
+      margin-top: 7rem;
+      padding-top: 7rem;
+    }
+
+    .case-study-grid {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .case-monitor {
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .stat-pop-value {
+      font-size: 1.875rem;
+    }
+
+    .weekly {
+      grid-template-columns: 4fr 8fr;
+      gap: 4rem;
+    }
+
+    .analytics-bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .analytics-lead {
+      grid-column: 1 / 6;
+      grid-row: 1;
+      padding-right: 2rem;
+    }
+
+    .analytics-tile-causes {
+      grid-column: 6 / 13;
+      grid-row: 1 / 3;
+    }
+
+    .analytics-tile-reasons {
+      grid-column: 1 / 6;
+      grid-row: 2;
+    }
+
+    .analytics-tile-codes {
+      grid-column: 1 / 8;
+    }
+
+    .analytics-tile-claims {
+      grid-column: 8 / 13;
+    }
+
+    .analytics-tile {
+      padding: 2rem;
+    }
+
+    .analytics-tile-causes .analytics-figure {
+      font-size: 5.5rem;
+    }
+
+    .stack-bar {
+      height: 5rem;
+    }
+
+    .code-column-track {
+      height: 9rem;
+    }
+  }
+
+  /* Desktop (xl) */
+  @media (min-width: 1280px) {
+    .case-monitor-counter {
+      font-size: 5rem;
+    }
+
+    .weekly {
+      grid-template-columns: 5fr 7fr;
+      gap: 5rem;
+    }
+  }
+
+  /* Motion allowed: start states */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Result cards wait dimmed until their month. */
+    .stat-pop {
+      opacity: 0.25;
+    }
+
+    /* Charts start empty and fill while the card scrolls in. */
+    .analytics-tile {
+      --fill: 0;
+    }
+  }
+}

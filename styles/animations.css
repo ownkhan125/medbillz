@@ -1,0 +1,121 @@
+/*
+  Animation styles, used by the components in components/animations/.
+
+  - Particle heading       <ParticleHeading />
+  - Build steps            <BuildOnScroll />, data-build="frame | fill | text | pop"
+  - Logo marquee           <Marquee />
+
+  The "before" look of every animation is at the bottom, inside the
+  reduced-motion query. Visitors who turn motion off see the finished page.
+*/
+@layer components {
+  /* ---------- Particle heading ---------- */
+
+  .particle-heading {
+    position: relative;
+  }
+
+  /* Offset matches CANVAS_PADDING in ParticleHeading.jsx. */
+  .particle-heading-canvas {
+    position: absolute;
+    top: -48px;
+    left: -48px;
+    pointer-events: none;
+  }
+
+  /* ---------- Build steps ---------- */
+
+  /* The lime line of a "frame" (::after) is placed on the card. */
+  [data-build~="frame"] {
+    position: relative;
+  }
+
+  /* ---------- Logo marquee ---------- */
+
+  /* Without motion the logos can be scrolled sideways instead. */
+  .marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-black) 8%,
+      var(--color-black) 92%,
+      transparent
+    );
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+  }
+
+  /* Each copy ends with the same gap, so the loop has no jump. */
+  .marquee-group {
+    display: flex;
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Motion allowed: start states and running animations */
+  @media (prefers-reduced-motion: no-preference) {
+    .particle-heading-text {
+      opacity: 0;
+    }
+
+    /*
+      A card fades in while a thin lime line draws around it from the top
+      left corner (--draw: 0 -> 1). Then the line fades out (--frame-line: 1 -> 0).
+    */
+    [data-build~="frame"] {
+      --draw: 0;
+      --frame-line: 1;
+      opacity: 0;
+      translate: 0 1rem;
+    }
+
+    [data-build~="frame"]::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: 3;
+      border: 1.5px solid var(--color-accent);
+      border-radius: inherit;
+      clip-path: inset(0 calc((1 - var(--draw)) * 100%) calc((1 - var(--draw)) * 100%) 0);
+      opacity: var(--frame-line);
+      pointer-events: none;
+    }
+
+    [data-build~="fill"] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+
+    [data-build~="text"] {
+      visibility: hidden;
+    }
+
+    [data-build~="pop"] {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    .marquee {
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      animation: marquee-scroll 50s linear infinite;
+    }
+  }
+}

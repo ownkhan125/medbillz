@@ -1,0 +1,195 @@
+/*
+  Free audit panel (accent) and FAQ panel (surface).
+
+  - AuditSection:  .audit-layout, .audit-intro, .audit-cta, .audit-note
+  - AuditChecklist / AuditCheck:  .audit-checks, .audit-check (ticks in on scroll)
+  - FaqSection / FaqSplit:  .faq-split, .faq-aside (pinned on lg)
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Audit: layout ---------- */
+
+  .audit-layout {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .audit-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .audit-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .audit-note {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  /* ---------- Audit: check board ---------- */
+
+  /* A navy board on the lime panel; every check is one row. */
+  .audit-checks {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-3xl);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .audit-check {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+
+  .audit-check + .audit-check {
+    border-top: 1px solid color-mix(in srgb, var(--color-primary-foreground) 12%, transparent);
+  }
+
+  .audit-check-mark {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-primary-foreground) 28%, transparent);
+    border-radius: 9999px;
+  }
+
+  .audit-check-fill,
+  .audit-check-icon {
+    grid-area: 1 / 1;
+  }
+
+  .audit-check-fill {
+    width: calc(100% + 3px);
+    height: calc(100% + 3px);
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+
+  .audit-check-icon {
+    position: relative;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-accent-foreground);
+  }
+
+  /* The tick path is about 23 units long: a dash of 24 hides or shows it. */
+  .audit-check-icon path {
+    stroke-dasharray: 24;
+  }
+
+  .audit-check-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.375rem;
+  }
+
+  .audit-check-title {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  .audit-check-text {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--color-primary-foreground) 68%, transparent);
+  }
+
+  /* ---------- FAQ: split screen ---------- */
+
+  .faq-split {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  /* Pinned on lg; align-self keeps it as tall as its content, not the row. */
+  .faq-aside {
+    align-self: start;
+  }
+
+  /* Before the checks tick in (only when motion is allowed). */
+  @media (prefers-reduced-motion: no-preference) {
+    .audit-check-body {
+      opacity: 0.35;
+    }
+
+    .audit-check-fill {
+      transform: scale(0);
+    }
+
+    .audit-check-icon path {
+      stroke-dashoffset: 24;
+    }
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .audit-checks {
+      padding: 0.75rem 2rem;
+    }
+
+    .audit-check {
+      gap: 1.25rem;
+      padding-block: 1.5rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .audit-layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .audit-intro {
+      grid-column: 1 / span 5;
+      justify-content: space-between;
+    }
+
+    .audit-checks {
+      grid-column: 7 / span 6;
+      padding: 1rem 2.5rem;
+    }
+
+    .audit-check-mark {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .audit-check-title {
+      font-size: 1.25rem;
+    }
+
+    .faq-split {
+      grid-template-columns: 5fr 7fr;
+      gap: 4rem;
+    }
+  }
+
+  /* Wide desktop (xl) */
+  @media (min-width: 1280px) {
+    .audit-checks {
+      padding: 1rem 3rem;
+    }
+
+    .faq-split {
+      gap: 7rem;
+    }
+  }
+}

@@ -1,0 +1,274 @@
+/*
+  Header navigation: top bar, main links, dropdown menus and the mobile menu.
+  Used by components/layout/Header.jsx, NavDropdown.jsx, NavMenuLink.jsx
+  and MobileMenu.jsx.
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Top bar ---------- */
+
+  /* Hidden on phones to save screen height; the phone number is in the menu. */
+  .top-bar {
+    display: none;
+    height: 2.5rem;
+    background-color: var(--color-inverse);
+    font-size: 0.75rem;
+    color: var(--color-inverse-muted);
+  }
+
+  .top-bar-badge {
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-foreground);
+  }
+
+  /* The padding makes the tap area 44px high; the negative margin keeps the bar 40px. */
+  .top-bar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: 0.875rem;
+    margin-block: -0.875rem;
+    font-weight: 600;
+    color: var(--color-inverse-foreground);
+  }
+
+  .top-bar-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--color-accent);
+  }
+
+  .top-bar-link:hover {
+    color: var(--color-accent);
+  }
+
+  /* ---------- Nav bar ---------- */
+
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 4.5rem;
+  }
+
+  /* Desktop links only show from xl up; smaller screens use the mobile menu. */
+  .main-nav {
+    display: none;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-heading);
+    transition: background-color 200ms;
+  }
+
+  .nav-link:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  /* ---------- Dropdown menu ---------- */
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    transition: rotate 200ms;
+  }
+
+  .nav-dropdown:hover .nav-dropdown-icon,
+  .nav-dropdown:focus-within .nav-dropdown-icon {
+    rotate: 180deg;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 22rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-elegant);
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 0.5rem;
+    transition:
+      opacity 200ms,
+      translate 200ms,
+      visibility 200ms;
+  }
+
+  .nav-dropdown:hover .nav-menu,
+  .nav-dropdown:focus-within .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+  }
+
+  .nav-menu-wide {
+    width: 34rem;
+  }
+
+  .nav-menu-wide .nav-menu-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-menu-eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-accent-hover);
+  }
+
+  .nav-menu-links {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .nav-menu-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    transition: background-color 200ms;
+  }
+
+  .nav-menu-link:hover {
+    background-color: var(--color-accent-soft);
+  }
+
+  .nav-menu-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .nav-menu-note {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .nav-menu-footer {
+    display: block;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  /* ---------- Mobile menu ---------- */
+
+  .mobile-menu {
+    margin-left: auto;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    color: var(--color-heading);
+  }
+
+  .mobile-menu-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Dims the page under the open menu. A click on it closes the menu. */
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    background-color: color-mix(in srgb, var(--color-inverse) 50%, transparent);
+  }
+
+  .mobile-menu-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100svh - var(--header-height));
+    padding: 1rem 1rem 1.5rem;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .mobile-menu-link {
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .mobile-menu-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .mobile-menu-phone svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .top-bar {
+      display: block;
+    }
+
+    .mobile-menu {
+      margin-left: 0;
+    }
+
+    .mobile-menu-panel {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Wide desktop (xl) */
+  @media (min-width: 1280px) {
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+      margin-inline: auto;
+    }
+
+    /* Tighter links, so the nav and the CTA fit at exactly 1280px. */
+    .nav-link {
+      padding-inline: 0.5rem;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+  }
+}

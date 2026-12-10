@@ -1,0 +1,242 @@
+/*
+  Team panel: big list of names and the photo frame.
+  Used by components/sections/home/team/TeamStage.jsx and TeamMember.jsx.
+
+  Mobile and tablet: a list, each person with a photo, name, role and bio.
+  Desktop with motion allowed: a pinned stage. The names sit on the left, one
+  photo frame on the right. TeamStage marks every person data-active="true" or
+  "false" while scrolling: the active name lights up, its photo fades in and
+  its bio opens. Without those marks (reduced motion) everything is visible.
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  .team-stage {
+    position: relative;
+  }
+
+  /* The empty frame behind the photos only shows on the desktop stage. */
+  .team-frame {
+    display: none;
+  }
+
+  .team-list {
+    display: grid;
+    border-bottom: 1px solid var(--panel-line, var(--color-border));
+  }
+
+  .team-person {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 2rem;
+    border-top: 1px solid var(--panel-line, var(--color-border));
+  }
+
+  .team-person-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-surface-muted);
+  }
+
+  .team-person-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-self: end;
+  }
+
+  .team-person-name {
+    font-size: 1.75rem;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--color-heading);
+  }
+
+  .team-person-role {
+    color: var(--panel-eyebrow, var(--color-muted));
+  }
+
+  .team-person-more {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-column: 1 / -1;
+  }
+
+  .team-person-more-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-height: 0;
+    max-width: 36rem;
+  }
+
+  /* min-height makes the tap area 44px high. */
+  .team-person-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .team-person-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .team-person {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 1.5rem 2rem;
+    }
+
+    .team-person-name {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Tablet (md): photo on the left, name and bio next to it */
+  @media (min-width: 768px) {
+    .team-person {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 2.5rem;
+      row-gap: 1rem;
+      padding-block: 2.5rem;
+    }
+
+    .team-person-photo {
+      grid-row: 1 / span 2;
+    }
+
+    .team-person-head {
+      align-self: start;
+    }
+
+    .team-person-more {
+      grid-column: 2;
+    }
+
+    .team-person-name {
+      font-size: 2.75rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .team-person {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      column-gap: 3.5rem;
+    }
+  }
+
+  /* Wide desktop (xl) */
+  @media (min-width: 1280px) {
+    .team-person-name {
+      font-size: 3.5rem;
+    }
+  }
+
+  /* Desktop (lg), motion allowed: the pinned stage with one photo frame */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .team-stage {
+      display: flex;
+      align-items: center;
+      height: min(38rem, calc(100svh - var(--header-height) - 4rem));
+      padding-right: calc(40% + 4rem);
+    }
+
+    /* The frame and every photo share the right 40% of the stage. */
+    .team-frame,
+    .team-person-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 40%;
+      border-radius: var(--radius-3xl);
+    }
+
+    .team-frame {
+      display: block;
+      border: 1px solid var(--panel-line, var(--color-border));
+      background-color: var(--color-surface-muted);
+    }
+
+    .team-list {
+      width: 100%;
+      border-bottom: 0;
+    }
+
+    .team-person {
+      display: block;
+      padding-block: 1rem;
+    }
+
+    .team-person:first-child {
+      border-top: 0;
+    }
+
+    .team-person-photo {
+      aspect-ratio: auto;
+      background-color: transparent;
+    }
+
+    .team-person-photo img {
+      transition:
+        opacity 0.6s ease,
+        scale 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .team-person-name {
+      transition: color 0.4s ease;
+    }
+
+    .team-person-role {
+      transition: color 0.4s ease;
+    }
+
+    .team-person-more {
+      transition:
+        grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.4s ease,
+        translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .team-person-more-inner {
+      overflow: hidden;
+    }
+
+    /* Space above the bio sits inside the clipped box, so it closes with it. */
+    .team-person-more-inner > :first-child {
+      margin-top: 1rem;
+    }
+
+    /* Inactive people: name dimmed, photo faded out, bio closed (unless a link in it has focus). */
+    .team-person[data-active="false"] .team-person-name {
+      color: color-mix(in srgb, var(--color-heading) 28%, transparent);
+    }
+
+    .team-person[data-active="false"] .team-person-role {
+      color: color-mix(in srgb, var(--panel-eyebrow, var(--color-muted)) 50%, transparent);
+    }
+
+    .team-person[data-active="false"] .team-person-photo img {
+      opacity: 0;
+      scale: 1.06;
+    }
+
+    .team-person[data-active="false"]:not(:focus-within) .team-person-more {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+}
