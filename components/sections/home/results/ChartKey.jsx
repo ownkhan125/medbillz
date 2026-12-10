@@ -11,7 +11,7 @@ export default function ChartKey({ tone, label, value, className }) {
   return (
     <li className={cn("chart-key", className)}>
       <span className={cn("chart-key-swatch", `chart-tone-${tone}`)} aria-hidden="true" />
-      <span className="chart-key-label">{label}</span>
+      <span>{label}</span>
       <span className="chart-key-value">{value}</span>
     </li>
   );

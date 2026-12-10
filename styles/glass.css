@@ -1,0 +1,170 @@
+/*
+  Glass: a quiet frosted surface for cards and the header.
+  Buttons have their own glass look in styles/buttons.css.
+
+  - `.glass`          reusable glass surface (any element).
+                      On a dark panel it switches to the dark glass by itself.
+  - <TiltCard />      .tilt-card + .tilt-card-glass (glass layer behind content)
+  - <GlassBlobs />    .glass-blobs (soft shapes behind glass sections)
+  - <HeaderGlass />   html[data-scrolled] .site-header
+
+  Change the look with the --glass-* values below. Text on glass keeps the
+  normal color roles, which pass WCAG AA on these fills.
+
+  Cards get their frosted look from a see-through fill, a light sheen, a
+  bright top edge and a top highlight, without backdrop-filter: a blur behind
+  every card was redrawn on each scroll frame and made the page lag (and the
+  panel behind a card is a calm color, so a blur showed almost nothing).
+  Only the header blurs what scrolls behind it; browsers without
+  backdrop-filter get a solid header (bottom of the file).
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  :root {
+    --glass-fill: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 70%, transparent);
+    --glass-blur: blur(12px) saturate(140%);
+    --glass-edge-top: color-mix(in srgb, var(--color-white) 40%, transparent);
+    --glass-edge-side: color-mix(in srgb, var(--color-white) 26%, transparent);
+    --glass-edge-bottom: color-mix(in srgb, var(--color-white) 12%, transparent);
+    --glass-shadow:
+      0 18px 40px -24px color-mix(in srgb, var(--color-navy-950) 35%, transparent),
+      0 2px 6px -2px color-mix(in srgb, var(--color-navy-950) 8%, transparent);
+    --glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--color-white) 60%, transparent);
+  }
+
+  /* Dark panels: brand dark glass, softer edges. */
+  .panel-dark {
+    --glass-fill: color-mix(in srgb, var(--color-inverse) 72%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 7%, transparent);
+    --glass-edge-top: color-mix(in srgb, var(--color-white) 22%, transparent);
+    --glass-edge-side: color-mix(in srgb, var(--color-white) 12%, transparent);
+    --glass-edge-bottom: color-mix(in srgb, var(--color-white) 6%, transparent);
+    --glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--color-white) 18%, transparent);
+  }
+
+  .glass {
+    border: 1px solid var(--glass-edge-side);
+    border-top-color: var(--glass-edge-top);
+    border-bottom-color: var(--glass-edge-bottom);
+    background-color: var(--glass-fill);
+    background-image: linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+
+  /* ---------- Tilt card ---------- */
+
+  .tilt-card {
+    position: relative;
+  }
+
+  /* 3D only for the card under the mouse; the rest stay flat (fast scroll). */
+  .tilt-card:hover {
+    transform-style: preserve-3d;
+  }
+
+  /* Default corner; the card's own class can change it. */
+  :where(.tilt-card) {
+    border-radius: 1.25rem;
+  }
+
+  .tilt-card-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Content paints above the glass layer and keeps the 3D space.
+     :where() keeps it weak, so absolutely placed parts stay absolute. */
+  :where(.tilt-card > :not(.tilt-card-glass)) {
+    position: relative;
+  }
+
+  :where(.tilt-card:hover > :not(.tilt-card-glass)) {
+    transform-style: preserve-3d;
+  }
+
+  [data-tilt-lift] {
+    transition: translate 250ms ease;
+  }
+
+  /* ---------- Blobs behind glass ---------- */
+
+  .glass-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* A soft radial fade instead of filter: blur(), which was redrawn on every
+     scroll frame and made the page lag. */
+  .glass-blobs span {
+    --blob-color: var(--color-accent);
+    position: absolute;
+    width: 40rem;
+    aspect-ratio: 1;
+    background-image: radial-gradient(
+      closest-side,
+      var(--blob-color),
+      transparent
+    );
+  }
+
+  .glass-blobs span:nth-child(1) {
+    top: 4%;
+    left: -14rem;
+    opacity: 0.16;
+  }
+
+  .glass-blobs span:nth-child(2) {
+    --blob-color: var(--color-navy-300);
+    top: 36%;
+    right: -16rem;
+    opacity: 0.22;
+  }
+
+  .glass-blobs span:nth-child(3) {
+    bottom: 0;
+    left: 32%;
+    width: 30rem;
+    opacity: 0.1;
+  }
+
+  .panel-dark .glass-blobs span:nth-child(2) {
+    --blob-color: var(--color-navy-500);
+    opacity: 0.28;
+  }
+
+  /* ---------- Header after scrolling ---------- */
+
+  .site-header {
+    transition:
+      background-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  html[data-scrolled] .site-header {
+    border-bottom-color: var(--glass-edge-top);
+    background-color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+
+  /* Browsers without backdrop-filter: solid fills, same text contrast. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html[data-scrolled] .site-header {
+      background-color: var(--color-surface);
+    }
+  }
+
+  /* Heading lift: only for a mouse, and only with motion allowed. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .tilt-card:hover [data-tilt-lift] {
+      translate: 0 0 1.25rem;
+    }
+  }
+}

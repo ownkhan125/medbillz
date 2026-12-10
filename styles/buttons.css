@@ -3,22 +3,56 @@
   `.btn` is the shared base; add one variant class next to it,
   and `.btn-sm` for the small size.
 
+  Every button is a small glass slab: a soft brand gradient (so it stands out
+  on light, dark and lime panels), a light top edge, a top highlight and a
+  soft shadow. It lifts 2px on hover and presses down on click.
+  The see-through variants (outline, inverse) blur what is behind them.
+
   Mobile styles first. Bigger screens are at the bottom of the file.
 */
 @layer components {
   .btn {
+    --btn-edge-top: color-mix(in srgb, var(--color-white) 45%, transparent);
+    --btn-edge: color-mix(in srgb, var(--color-white) 18%, transparent);
+    --btn-shadow:
+      0 10px 24px -12px color-mix(in srgb, var(--color-navy-950) 45%, transparent),
+      0 2px 4px -1px color-mix(in srgb, var(--color-navy-950) 12%, transparent);
+    --btn-highlight: inset 0 1px 0 color-mix(in srgb, var(--color-white) 45%, transparent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
     padding: 0.875rem 1.5rem;
-    border-radius: 9999px;
+    border: 1px solid var(--btn-edge);
+    border-top-color: var(--btn-edge-top);
+    border-radius: 0.75rem;
+    background-size: 100% 100%;
+    box-shadow: var(--btn-shadow), var(--btn-highlight);
     font-size: 0.875rem;
     line-height: 1.5rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    /* Not "all": opacity and translate are animated by the build on scroll. */
+    transition-property: background-color, color, box-shadow, transform, filter;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 30px -14px color-mix(in srgb, var(--color-navy-950) 50%, transparent),
+      0 3px 6px -2px color-mix(in srgb, var(--color-navy-950) 14%, transparent),
+      var(--btn-highlight);
+  }
+
+  /* Pressed: sinks below its resting place, the shadow tightens. */
+  .btn:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 3px 8px -4px color-mix(in srgb, var(--color-navy-950) 35%, transparent),
+      var(--btn-highlight);
   }
 
   .btn:focus-visible {
@@ -34,60 +68,95 @@
     line-height: 1.25rem;
   }
 
-  /* Primary – navy */
+  /* Primary – navy gradient */
   .btn-primary {
     background-color: var(--color-primary);
+    background-image: linear-gradient(
+      160deg,
+      var(--color-navy-600) 0%,
+      var(--color-primary) 55%,
+      var(--color-navy-900) 100%
+    );
     color: var(--color-primary-foreground);
-    box-shadow: var(--shadow-lg);
   }
 
   .btn-primary:hover {
-    background-color: var(--color-primary-hover);
-    box-shadow: var(--shadow-xl);
+    filter: brightness(1.12);
   }
 
-  /* Accent – lime */
+  /* Accent – lime gradient. Text is always navy, also on dark panels. */
   .btn-accent {
+    --btn-edge-top: color-mix(in srgb, var(--color-white) 70%, transparent);
+    --btn-highlight: inset 0 1px 0 color-mix(in srgb, var(--color-white) 65%, transparent);
     background-color: var(--color-accent);
-    color: var(--color-heading);
-    box-shadow: var(--shadow-lg);
+    background-image: linear-gradient(
+      160deg,
+      var(--color-lime-300) 0%,
+      var(--color-accent) 50%,
+      var(--color-lime-500) 100%
+    );
+    color: var(--color-accent-foreground);
   }
 
   .btn-accent:hover {
-    background-color: color-mix(in srgb, var(--color-accent) 90%, transparent);
+    filter: brightness(1.05) saturate(1.1);
   }
 
-  /* Primary and accent lift up a little on hover */
-  .btn-primary:hover,
-  .btn-accent:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-primary:active,
-  .btn-accent:active {
-    transform: translateY(0);
-  }
-
-  /* Outline – on light backgrounds */
+  /* Outline – frosted white on light backgrounds */
   .btn-outline {
-    background-color: transparent;
+    --btn-edge: var(--color-border);
+    --btn-edge-top: color-mix(in srgb, var(--color-white) 90%, transparent);
+    --btn-highlight: inset 0 1px 0 var(--color-white);
+    background-color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 95%, transparent),
+      color-mix(in srgb, var(--color-navy-50) 60%, transparent)
+    );
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
     color: var(--color-heading);
-    box-shadow: inset 0 0 0 1px var(--color-border);
   }
 
-  .btn-outline:hover {
-    background-color: var(--color-surface-muted);
-  }
-
-  /* Inverse – on dark backgrounds (footer, dark cards) */
+  /* Inverse – frosted glass on dark backgrounds (footer, dark cards) */
   .btn-inverse {
-    background-color: color-mix(in srgb, var(--color-inverse-foreground) 10%, transparent);
+    --btn-edge-top: color-mix(in srgb, var(--color-white) 45%, transparent);
+    --btn-edge: color-mix(in srgb, var(--color-white) 20%, transparent);
+    --btn-highlight: inset 0 1px 0 color-mix(in srgb, var(--color-white) 30%, transparent);
+    /* Navy-to-lime tint, so it stands out on the dark panels. */
+    background-image: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-navy-400) 45%, transparent),
+      color-mix(in srgb, var(--color-navy-600) 35%, transparent) 60%,
+      color-mix(in srgb, var(--color-accent) 18%, transparent)
+    );
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
     color: var(--color-inverse-foreground);
     font-weight: 600;
   }
 
   .btn-inverse:hover {
-    background-color: color-mix(in srgb, var(--color-inverse-foreground) 15%, transparent);
+    background-color: color-mix(in srgb, var(--color-inverse-foreground) 8%, transparent);
+  }
+
+  /* Browsers without backdrop-filter: solid fills, same text contrast. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .btn-outline {
+      background-color: var(--color-surface);
+    }
+
+    .btn-inverse {
+      background-color: var(--color-navy-800);
+    }
+  }
+
+  /* Visitors who turned motion off: no lift and no press. */
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover,
+    .btn:active {
+      transform: none;
+    }
   }
 
   /* Tablet (sm) */

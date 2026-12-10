@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import LogoChip from "@/components/ui/LogoChip";
 import Marquee from "@/components/ui/Marquee";
+import GlassBlobs from "@/components/ui/GlassBlobs";
 import Panel from "@/components/ui/Panel";
 import Text from "@/components/ui/Text";
 
@@ -16,6 +17,7 @@ import Text from "@/components/ui/Text";
 export default function HeroSection() {
   return (
     <Panel id="hero" tone="light" className="hero-panel">
+      <GlassBlobs />
       <Container>
         <BuildOnScroll play="load">
           <div className="hero-grid">

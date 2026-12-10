@@ -29,7 +29,7 @@ export default function DenialAnalyticsPanel() {
             {
               "--fill": 1,
               ease: "none",
-              scrollTrigger: { trigger: card, start: "top 90%", end: "top 55%", scrub: 0.3 },
+              scrollTrigger: { trigger: card, start: "top bottom", end: "top 60%", scrub: true },
             },
           );
         });

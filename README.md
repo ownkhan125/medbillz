@@ -24,46 +24,57 @@ medbillz/
 │
 ├── components/
 │   ├── animations/           # Reusable animation wrappers (GSAP, client only)
-│   │   ├── SmoothScroll.jsx      # Smooth scrolling for the whole page
+│   │   ├── SmoothScroll.jsx      # Smooth scrolling for the whole page (ScrollSmoother)
 │   │   ├── StackDeck.jsx         # Stacks the home panels like a deck while scrolling
 │   │   ├── ParticleHeading.jsx   # Heading that is built from particles
 │   │   └── BuildOnScroll.jsx     # Builds a block: borders -> layout -> text
 │   ├── ui/                   # Small reusable building blocks
-│   │   ├── Button.jsx, Container.jsx, Heading.jsx, Section.jsx, Text.jsx
-│   │   ├── Panel.jsx, SectionHeader.jsx
-│   │   ├── BentoTile.jsx, ServiceCard.jsx, Stat.jsx, LogoChip.jsx
-│   │   ├── Tabs.jsx, TabPanel.jsx, AccordionItem.jsx
-│   │   ├── HorizontalTrack.jsx, Marquee.jsx
-│   │   └── StepFlow.jsx, StepItem.jsx
+│   │   ├── Button.jsx, Container.jsx, Text.jsx
+│   │   ├── Panel.jsx             # Root of every home section (one card of the deck)
+│   │   ├── SectionHeader.jsx     # Eyebrow + particle title + intro text
+│   │   ├── BentoTile.jsx, ServiceTile.jsx, Stat.jsx, LogoChip.jsx
+│   │   ├── AccordionItem.jsx, HorizontalTrack.jsx, Marquee.jsx
+│   │   ├── TiltCard.jsx, GlassBlobs.jsx   # Glass cards and the shapes behind them
+│   │   └── StepFlow.jsx, StepItem.jsx   # Split screen with a step line
 │   ├── layout/               # Parts shown on every page
 │   │   ├── Header.jsx, NavDropdown.jsx, NavMenuLink.jsx, MobileMenu.jsx
+│   │   ├── HeaderGlass.jsx       # Glass header after scrolling (home page)
 │   │   └── Footer.jsx
 │   └── sections/             # Page sections, one folder per page
 │       └── home/
-│           ├── HeroSection.jsx, SoftwareSection.jsx, ResultsSection.jsx
-│           ├── ServicesSection.jsx, HowWeWorkSection.jsx, MoreResultsSection.jsx
-│           ├── TeamSection.jsx, AuditSection.jsx, FaqSection.jsx
-│           ├── results/          # Parts of ResultsSection (tabs, timeline, report)
-│           ├── more-results/     # Parts of MoreResultsSection
-│           └── team/             # Parts of TeamSection
+│           ├── HeroSection.jsx, ResultsSection.jsx, ServicesSection.jsx
+│           ├── HowWeWorkSection.jsx, MoreResultsSection.jsx, TeamSection.jsx
+│           ├── AuditSection.jsx, FaqSection.jsx
+│           ├── results/          # Chapters, case study timeline, weekly report, analytics
+│           ├── services/         # ServiceMosaic (tiles fly in on scroll)
+│           ├── more-results/     # CaseStudyCard
+│           ├── team/             # TeamStage (pinned photo), TeamMember
+│           ├── audit/            # AuditChecklist (ticks on scroll), AuditCheck
+│           └── faq/              # FaqSplit (pinned heading)
 │
 ├── lib/                      # Plain JavaScript helpers (no UI)
 │   ├── cn.js                 # Joins class names
-│   └── gsap.js               # GSAP + plugins, registered once
+│   ├── getChapterTop.js      # Pin offset below the results chapter index
+│   └── gsap.js               # GSAP + plugins, getHeaderHeight(), registered once
 │
 ├── styles/                   # All custom CSS, grouped by topic
 │   ├── theme.css             # Fonts, colors, radius, shadows, paper texture
 │   ├── base.css              # Plain HTML element styles
 │   ├── typography.css        # Heading and text classes
 │   ├── buttons.css           # Button classes
-│   ├── layout.css            # Container, section, header, hero, footer
+│   ├── layout.css            # Container, header, footer
 │   ├── panels.css            # Panels, the stacking deck, section header
-│   ├── hero.css, results.css, services.css, process.css, people.css, audit.css
 │   ├── navigation.css        # Top bar, menus, mobile menu
-│   ├── cards.css             # Bento, payment cards, stats, report, team...
-│   ├── tabs.css, track.css, accordion.css
-│   ├── timeline.css          # Case study timeline and step flow
-│   └── animations.css        # Particle heading, build steps, intro, marquee
+│   ├── hero.css              # Hero panel, bento mosaic, logo band
+│   ├── results.css           # Chapters, case study timeline, weekly report, analytics
+│   ├── services.css          # Services bento mosaic
+│   ├── process.css           # How we work split screen and step line
+│   ├── track.css             # Horizontal track and case study cards (more results)
+│   ├── people.css            # Team stage
+│   ├── audit.css             # Audit panel and the FAQ split screen
+│   ├── accordion.css         # FAQ accordion
+│   ├── glass.css             # .glass utility, tilt cards, glass buttons/header
+│   └── animations.css        # Particle heading, build steps, marquee
 │
 ├── public/
 │   └── images/               # Logos, software/ logos, team/ photos
@@ -79,6 +90,7 @@ medbillz/
 | Order of the home sections      | `app/page.js`                                 |
 | Title block of a section        | the `<SectionHeader />` props in that section |
 | Case study timeline (months)    | `components/sections/home/results/CaseStudyPanel.jsx` |
+| Results chapter index           | `components/sections/home/ResultsSection.jsx` (`chapters` prop) |
 | Weekly report rows              | `components/sections/home/results/WeeklyReportPanel.jsx` |
 | Logo, header links or menus     | `components/layout/Header.jsx`, `MobileMenu.jsx` |
 | Footer                          | `components/layout/Footer.jsx`                |
@@ -87,8 +99,11 @@ medbillz/
 | Radius, shadows, texture        | `styles/theme.css`                            |
 | Heading / paragraph sizes       | `styles/typography.css`                       |
 | Button look                     | `styles/buttons.css`                          |
-| Page width or section spacing   | `styles/layout.css`                           |
+| Page width                      | `styles/layout.css`                           |
+| Panel spacing, tones, deck      | `styles/panels.css`                           |
+| Look of one home section        | its file in `styles/` (hero, results, services...) |
 | Animation speed or behavior     | `components/animations/` + `styles/animations.css` |
+| Stacking (scale, shade, pins)   | `components/animations/StackDeck.jsx`         |
 | Page title for Google (SEO)     | `metadata` in `app/layout.js` or the page file |
 
 ## Project rules
@@ -281,11 +296,11 @@ All values are taken from the live website (medbillz.org).
 
 | Class             | Use                                   | Component                            |
 | ----------------- | ------------------------------------- | ------------------------------------ |
-| `.heading-1`      | Page title (36 / 48 / 60px)           | `<Heading level={1}>`                |
-| `.heading-2`      | Section title (30 / 36 / 48px)        | `<Heading level={2}>`                |
-| `.heading-3`      | Title inside text pages (24 / 30px)   | `<Heading level={3}>`                |
-| `.heading-4`      | Small block title (20 / 24px)         | `<Heading level={4}>`                |
-| `.heading-5`      | Card or question title (16px)         | `<Heading level={5}>`                |
+| `.heading-1`      | Page title (36 / 48 / 60px)           | `<ParticleHeading level={1}>`        |
+| `.heading-2`      | Section title (30 / 36 / 48px)        | `<SectionHeader title=...>`          |
+| `.heading-3`      | Title inside text pages (24 / 30px)   | `<h3 className="heading-3">`         |
+| `.heading-4`      | Small block title (20 / 24px)         | `<h3 className="heading-4">`         |
+| `.heading-5`      | Card or question title (16px)         | `<h3 className="heading-5">`         |
 | `.heading-accent` | Italic serif words inside a heading   | `<span className="heading-accent">`  |
 | `.eyebrow`        | Small uppercase label above a heading | -                                    |
 | `.lead-text`      | Intro paragraph                       | `<Text size="lg">`                   |
@@ -296,26 +311,51 @@ All values are taken from the live website (medbillz.org).
 
 | Variant   | Look                 | Use on            |
 | --------- | -------------------- | ----------------- |
-| `primary` | Navy                 | Light backgrounds |
-| `accent`  | Lime                 | Light or dark     |
-| `outline` | Thin border, no fill | Light backgrounds |
-| `inverse` | See-through white    | Dark backgrounds  |
+| `primary` | Navy gradient        | Light backgrounds |
+| `accent`  | Lime gradient        | Light or dark     |
+| `outline` | Frosted white glass  | Light backgrounds |
+| `inverse` | Frosted dark glass   | Dark backgrounds  |
 
-Sizes: `md` (default, 52px high) and `sm` (40px high).
+Sizes: `md` (default, 52px high) and `sm` (40px high). Every button is a
+glass slab with 12px corners: a soft brand gradient, a light top edge and a
+top highlight. It lifts 2px on hover and presses down on click.
 
-**Page width** (`<Container size="...">`): `default` is 1280px, `narrow` is
+**Page width** (`<Container size="...">`): `default` is 1600px, `narrow` is
 960px for text pages.
 
 **Radius**: `rounded-xl` (18px), `rounded-2xl` (22px, cards), `rounded-3xl`
-(26px, big boxes), `rounded-full` (buttons, badges).
+(26px, big boxes), `rounded-full` (badges). Buttons use 12px.
 
 **Shadows**: Tailwind's `shadow-sm` ... `shadow-2xl`, plus the brand
 `shadow-elegant` (soft navy).
 
 **Background**: solid role colors with a light paper texture
-(`--texture-paper`, set once on `.site-main`). No decorative gradients,
-glows or grid lines. Figures use Montserrat bold with
+(`--texture-paper`, a small PNG tile set once on `.site-main`). Gradients
+only on buttons and the soft blobs behind glass; no glows or grid lines. Figures use Montserrat bold with
 `font-variant-numeric: tabular-nums`.
+
+**Glass** (`styles/glass.css`): the `.glass` class (white 80%, blur, light
+edge, top highlight; dark glass on dark panels by itself) is used on every
+card (bento cells, logo chips, service cards, case study cards and stats,
+analytics cards, the audit board) and on the header after scrolling. Not on
+the weekly report rows, FAQ, long text or the footer. Cards that move with the
+mouse use `<TiltCard>`; mark the heading with `data-tilt-lift`. Put
+`<GlassBlobs />` first in a panel that has glass cards.
+
+**Performance** (ScrollSmoother redraws the page on every scroll frame, so
+everything on screen must be cheap to draw; the site must run on slow
+laptops too):
+
+- No `filter: blur()`, `backdrop-filter` or SVG filters on cards or big
+  areas. Use a see-through fill, a radial gradient or a PNG instead. Only the
+  header and see-through buttons blur.
+- No permanent 3D: `transform-style: preserve-3d` or a resting
+  `perspective()` on many cards makes the GPU redraw each one every frame.
+  `<TiltCard>` is flat until the mouse is on it.
+- Scrubbed animations change as few elements as possible: set a CSS
+  variable on the element that uses it, not on a big parent, and only write
+  text when it changes.
+- Endless animations (marquee) pause when they are off screen.
 
 ### 9. Clean code
 
@@ -330,7 +370,7 @@ glows or grid lines. Figures use Montserrat bold with
 
 We use **GSAP** (scroll and timeline animations, with the ScrollTrigger,
 ScrollSmoother and SplitText plugins) and **Motion** (small UI
-animations in React: tabs, accordion, card tilt, mobile menu).
+animations in React: accordion, mobile menu).
 
 - Import GSAP only from `@/lib/gsap`, never from `gsap` directly. The plugins
   are registered there once.
@@ -343,13 +383,46 @@ animations in React: tabs, accordion, card tilt, mobile menu).
   inside `@media (prefers-reduced-motion: no-preference)`, never in JSX.
 - The header is fixed and stays outside `<SmoothScroll>`. Pins start below it:
   use `getHeaderHeight()` from `@/lib/gsap`.
+- ScrollSmoother moves the page with transforms, so CSS `position: sticky`
+  does not work. Anything that must stay on screen is a ScrollTrigger pin.
+  While pinned it gets `.is-pinned` (its own GPU layer) by itself, from the
+  ScrollTrigger defaults in `lib/gsap.js`; do not give a pin its own
+  `onToggle` unless it adds a layer the same way (see `StackDeck`).
+- `<BuildOnScroll>` prepares every part (text split, timeline) while the
+  browser is idle after loading, so scrolling only plays it.
 - Each card builds on its own when it scrolls into view.
+- Scroll first: content is shown by scrolling, not by clicks (no tabs, no
+  sliders).
+
+**Timing: start early, finish fast.** Visitors on a laptop scroll fast, so
+text must never be half built in the upper part of the screen:
+
+- Reveals start when an element enters the screen (`"top 95%"` or
+  `"top bottom"`), each step takes 0.4-0.5s and staggers are 0.05s or less.
+- `<BuildOnScroll>` jumps a part to its finished look when its top passes
+  `"top 70%"`, so a fast scroller never sees half-built text.
+- Scrubbed effects use `scrub: true` (no extra lag) and end by `"top 60%"`.
+
+**The stacking deck** (`components/animations/StackDeck.jsx`):
+
+- `app/page.js` renders the home sections inside `<StackDeck>`. Every
+  section's root is a `<Panel tone="light | surface | dark | accent">`.
+- On desktop (lg) with motion on, each panel pins when it is fully scrolled
+  through; the next panel slides over it while it scales to 0.94 and gets a
+  little darker. Below lg and with reduced motion the panels simply follow
+  each other with an overlap.
+- Pins inside a panel (timeline, split screens, horizontal track, team) are
+  made in `useGSAP` inside `gsap.matchMedia()`. The deck waits until they
+  have ended before the panel stacks, so nothing has to be set up for it.
+- Do not style panels with `.panel + .panel` or `:first-child` (pinned panels
+  are wrapped in a pin spacer) and do not restyle `.panel-shade` (the dark
+  layer for stacking).
 
 **How a section is built on screen** (`<BuildOnScroll>` + `data-build`):
 
 | `data-build` | What happens                                         |
 | ------------ | ---------------------------------------------------- |
-| `frame`      | A thin lime line draws while the card fades in       |
+| `frame`      | A thin lime line draws while the card fades in (use `fill` or `text` on the lime panel) |
 | `fill`       | Small parts (icons, buttons, rows) slide in          |
 | `text`       | Text is revealed line by line from behind a mask     |
 | `pop`        | Numbers pop up at the end                            |

@@ -29,22 +29,21 @@
 
   /* ---------- Tile ---------- */
 
+  /* The tile is the grid cell that flies in; the glass card fills it. */
   .service-tile {
     --tile-pad: 1.5rem;
     display: flex;
+    min-height: 13rem;
+    color: var(--color-foreground);
+  }
+
+  .service-tile-card {
+    display: flex;
+    flex: 1;
     flex-direction: column;
     justify-content: space-between;
     gap: 2rem;
-    min-height: 13rem;
     padding: var(--tile-pad);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-2xl);
-    color: var(--color-foreground);
-    transition: border-color 200ms;
-  }
-
-  .service-tile:hover {
-    border-color: var(--color-primary);
   }
 
   .service-tile-top {
@@ -111,7 +110,6 @@
   .service-tile-large {
     --tile-pad: 1.75rem;
     min-height: 18rem;
-    border-radius: var(--radius-3xl);
   }
 
   .service-tile-large .service-tile-icon {
@@ -131,13 +129,9 @@
 
   /* ---------- Tile tones ---------- */
 
-  .service-tile-surface {
-    background-color: var(--panel-card, var(--color-surface));
-  }
-
+  /* Tones set the glass fill of the card inside the tile. */
   .service-tile-muted {
-    border-color: transparent;
-    background-color: var(--color-surface-muted);
+    --glass-fill: color-mix(in srgb, var(--color-surface-muted) 80%, transparent);
   }
 
   .service-tile-muted .service-tile-icon {
@@ -149,12 +143,9 @@
     --color-heading: var(--color-primary-foreground);
     --color-foreground: var(--color-primary-foreground);
     --color-muted: var(--color-inverse-muted);
-    border-color: transparent;
-    background-color: var(--color-primary);
-  }
-
-  .service-tile-primary:hover {
-    border-color: var(--color-accent);
+    /* Nearly solid, so the navy stays the brand navy over the blobs. */
+    --glass-fill: color-mix(in srgb, var(--color-primary) 94%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 8%, transparent);
   }
 
   .service-tile-primary .service-tile-icon {
@@ -260,7 +251,7 @@
     }
 
     .service-tile-large .heading-3 {
-      font-size: 2.25rem;
+      font-size: 2.75rem;
       line-height: 1.1;
     }
 

@@ -14,7 +14,7 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 
   play="load":   builds once when the page loads (hero title).
   play="scroll": builds while the heading scrolls in: it starts when the
-                 heading enters the screen and is done at 55% of the screen
+                 heading enters the screen and is done at 60% of the screen
                  height (well before the middle on a laptop). It never goes
                  back, so scrolling up does not break the text again.
 
@@ -152,7 +152,7 @@ export default function ParticleHeading({ level = 2, play = "scroll", className,
           gsap.to(scroll, {
             progress: 1,
             ease: "none",
-            scrollTrigger: { trigger: heading, start: "top bottom", end: "top 55%", scrub: 0.3 },
+            scrollTrigger: { trigger: heading, start: "top bottom", end: "top 60%", scrub: true },
             onUpdate: () => {
               if (scroll.progress <= state.progress) return;
               state.progress = scroll.progress;

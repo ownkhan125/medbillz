@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 /*
   Centers content and limits its width.
 
-  Sizes: "default" (1280px), "narrow" (960px, for text pages).
+  Sizes: "default" (1600px), "narrow" (960px, for text pages).
 
   Usage:
     <Container>...</Container>

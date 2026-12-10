@@ -203,16 +203,16 @@
       opacity: 0;
       translate: 0 1rem;
       transition:
-        opacity 450ms ease-out,
-        translate 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        opacity 350ms ease-out,
+        translate 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .process-step-title {
-      transition-delay: 40ms;
+      transition-delay: 30ms;
     }
 
     .process-step-text {
-      transition-delay: 80ms;
+      transition-delay: 60ms;
     }
 
     .process-step.is-active .process-step-number,
@@ -220,6 +220,13 @@
     .process-step.is-active .process-step-text {
       opacity: 1;
       translate: 0 0;
+    }
+
+    /* Set by StepFlow once the step is high on the screen: finish at once. */
+    .process-step.is-settled .process-step-number,
+    .process-step.is-settled .process-step-title,
+    .process-step.is-settled .process-step-text {
+      transition: none;
     }
   }
 }

@@ -28,6 +28,7 @@ export default function Panel({ as: Tag = "section", id, tone = "light", classNa
   return (
     <Tag id={id} className={cn("panel", toneClasses[tone], className)} data-panel {...props}>
       {children}
+      <span className="panel-shade" aria-hidden="true" />
     </Tag>
   );
 }

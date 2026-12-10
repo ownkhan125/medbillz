@@ -1,4 +1,5 @@
 import Container from "@/components/ui/Container";
+import GlassBlobs from "@/components/ui/GlassBlobs";
 import Panel from "@/components/ui/Panel";
 import SectionHeader from "@/components/ui/SectionHeader";
 import CaseStudyPanel from "@/components/sections/home/results/CaseStudyPanel";
@@ -9,6 +10,7 @@ import WeeklyReportPanel from "@/components/sections/home/results/WeeklyReportPa
 export default function ResultsSection() {
   return (
     <Panel id="results" tone="dark">
+      <GlassBlobs />
       <Container>
         <SectionHeader
           eyebrow="Live clinical & financial proof"

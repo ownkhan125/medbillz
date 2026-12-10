@@ -4,11 +4,19 @@
   - Particle heading       <ParticleHeading />
   - Build steps            <BuildOnScroll />, data-build="frame | fill | text | pop"
   - Logo marquee           <Marquee />
+  - Pinned blocks          .is-pinned (set in lib/gsap.js)
 
   The "before" look of every animation is at the bottom, inside the
   reduced-motion query. Visitors who turn motion off see the finished page.
 */
 @layer components {
+  /* ---------- Pinned blocks ---------- */
+
+  /* Own GPU layer while pinned: the smooth scroller moves it every frame. */
+  .is-pinned {
+    will-change: transform;
+  }
+
   /* ---------- Particle heading ---------- */
 
   .particle-heading {
@@ -57,7 +65,8 @@
     padding-right: 1rem;
   }
 
-  .marquee:hover .marquee-track {
+  .marquee:hover .marquee-track,
+  .marquee.is-offscreen .marquee-track {
     animation-play-state: paused;
   }
 

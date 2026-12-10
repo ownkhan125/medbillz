@@ -2,7 +2,13 @@
 
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK, getHeaderHeight } from "@/lib/gsap";
+import {
+  gsap,
+  ScrollTrigger,
+  useGSAP,
+  MOTION_OK,
+  getHeaderHeight,
+} from "@/lib/gsap";
 
 /*
   Turns the <Panel />s inside it into a deck of cards.
@@ -35,7 +41,8 @@ const COVERED_SHADE = 0.35;
 // offsetTop ignores transforms, so pins and the smooth scroller do not change it.
 function pageTop(element) {
   let top = 0;
-  for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+  for (let node = element; node; node = node.offsetParent)
+    top += node.offsetTop;
   return top;
 }
 
@@ -58,11 +65,17 @@ export default function StackDeck({ className, children }) {
             const top = pageTop(panel);
             const height = panel.offsetHeight;
             let start =
-              height > visibleHeight() ? top + height - window.innerHeight : top - getHeaderHeight();
+              height > visibleHeight()
+                ? top + height - window.innerHeight
+                : top - getHeaderHeight();
 
             // Wait for every pin inside this panel to finish.
             ScrollTrigger.getAll().forEach((trigger) => {
-              if (trigger.pin && trigger.pin !== panel && panel.contains(trigger.pin)) {
+              if (
+                trigger.pin &&
+                trigger.pin !== panel &&
+                panel.contains(trigger.pin)
+              ) {
                 start = Math.max(start, trigger.end);
               }
             });
@@ -70,22 +83,32 @@ export default function StackDeck({ className, children }) {
           }
 
           // Scroll position where the next panel covers it (its top reaches the header).
-          const stackEnd = () => Math.max(stackStart() + 1, pageTop(next) - getHeaderHeight());
+          const stackEnd = () =>
+            Math.max(stackStart() + 1, pageTop(next) - getHeaderHeight());
 
-          const cover = gsap.fromTo(
-            panel,
-            { scale: 1, "--panel-shade": 0 },
-            {
-              scale: COVERED_SCALE,
-              "--panel-shade": COVERED_SHADE,
-              ease: "none",
-              // Scale around the middle of the part that is on screen.
-              transformOrigin: () => {
-                const height = panel.offsetHeight;
-                return `50% ${Math.max(height / 2, height - visibleHeight() / 2)}px`;
+          const shade = panel.querySelector(":scope > .panel-shade");
+          const cover = gsap
+            .timeline()
+            .fromTo(
+              shade,
+              { opacity: 0 },
+              { opacity: COVERED_SHADE, ease: "none" },
+              0,
+            )
+            .fromTo(
+              panel,
+              { scale: 1 },
+              {
+                scale: COVERED_SCALE,
+                ease: "none",
+                // Scale around the middle of the part that is on screen.
+                transformOrigin: () => {
+                  const height = panel.offsetHeight;
+                  return `50% ${Math.max(height / 2, height - visibleHeight() / 2)}px`;
+                },
               },
-            },
-          );
+              0,
+            );
 
           ScrollTrigger.create({
             trigger: panel,
@@ -95,6 +118,10 @@ export default function StackDeck({ className, children }) {
             pinSpacing: false,
             animation: cover,
             scrub: true,
+            // Only while it is covered: own GPU layer (no repaint per frame) and
+            // the shade layer shown.
+            onToggle: (self) =>
+              panel.classList.toggle("is-stacking", self.isActive),
             invalidateOnRefresh: true,
             // Refresh after the pins inside the panels, so their spacing is known.
             refreshPriority: -1,

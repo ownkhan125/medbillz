@@ -5,7 +5,6 @@ import Button from "@/components/ui/Button";
 import Text from "@/components/ui/Text";
 import StatPop from "@/components/sections/home/results/StatPop";
 import TimelineMonth from "@/components/sections/home/results/TimelineMonth";
-import { cn } from "@/lib/cn";
 import { getChapterTop } from "@/lib/getChapterTop";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
 
@@ -37,7 +36,7 @@ export default function CaseStudyPanel({ className }) {
         const stats = gsap.utils.toArray("[data-pop-at]");
         const counter = root.querySelector("[data-counter]");
         const monthLabel = root.querySelector("[data-month-label]");
-        const track = root.querySelector("[data-track]");
+        const playhead = root.querySelector("[data-playhead]");
         const monitor = root.querySelector("[data-monitor]");
 
         function update(progress) {
@@ -47,9 +46,12 @@ export default function CaseStudyPanel({ className }) {
           const to = Math.min(from + 1, months.length - 1);
           const amount = gsap.utils.interpolate(amounts[from], amounts[to], position - from);
 
-          track.style.setProperty("--playhead", (position + 0.5) / months.length);
-          counter.textContent = `$${Math.round(amount).toLocaleString("en-US")}`;
-          monthLabel.textContent = months[index].dataset.label;
+          // Set on the playhead itself (not the track), and text only when it
+          // changes, so a scroll frame restyles as little as possible.
+          playhead.style.setProperty("--playhead", (position + 0.5) / months.length);
+          const text = `${Math.round(amount).toLocaleString("en-US")}`;
+          if (counter.textContent !== text) counter.textContent = text;
+          if (monthLabel.textContent !== months[index].dataset.label) monthLabel.textContent = months[index].dataset.label;
           months.forEach((month, i) => {
             month.classList.toggle("is-past", i < index);
             month.classList.toggle("is-current", i === index);
@@ -94,7 +96,7 @@ export default function CaseStudyPanel({ className }) {
   );
 
   return (
-    <div ref={rootRef} className={cn("case-study", className)}>
+    <div ref={rootRef} className={className}>
       <div className="case-study-grid">
         <div className="case-study-copy">
           <p className="eyebrow case-study-eyebrow">Case study · Independent practice</p>
@@ -104,7 +106,7 @@ export default function CaseStudyPanel({ className }) {
             its A/R. We audited, fixed the front end, worked the backlog and reported every week. Within five months,
             its best month brought in more than six times its old average.
           </Text>
-          <div className="case-study-finding">
+          <div className="case-study-finding glass">
             <p className="heading-5">What the audit found:</p>
             <Text size="sm">
               On one day, 685 of 714 claims (96%) had been rejected. Another day, all 66 were rejected for member ID
@@ -116,7 +118,7 @@ export default function CaseStudyPanel({ className }) {
           </Button>
         </div>
 
-        <div className="case-monitor" data-monitor>
+        <div className="case-monitor glass" data-monitor>
           <div className="case-monitor-head">
             <span className="eyebrow">Monthly Collections</span>
             <span className="case-monitor-month" data-month-label>
@@ -143,8 +145,8 @@ export default function CaseStudyPanel({ className }) {
         </div>
       </div>
 
-      <div className="case-timeline" data-track>
-        <span className="case-timeline-playhead" aria-hidden="true" />
+      <div className="case-timeline">
+        <span className="case-timeline-playhead" aria-hidden="true" data-playhead />
         <TimelineMonth label="Jan" note="Previous" amount={85428} />
         <TimelineMonth label="Feb" note="Previous" amount={90249} />
         <TimelineMonth label="Mar" note="Medbillz" amount={201209} />

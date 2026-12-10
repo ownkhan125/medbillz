@@ -21,6 +21,10 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
   play="scroll": each part starts when it reaches the screen (default).
   play="load":   everything plays once, in order, after the page loads (hero).
 
+  Speed: splitting text into lines measures the page, which is slow. So every
+  part is prepared (text split, animation made) ahead of time, while the
+  browser is idle after the page loads. Scrolling then only plays it.
+
   Usage:
     <BuildOnScroll className="grid gap-6">
       <div className="bento-card" data-build="frame">
@@ -34,8 +38,11 @@ const FRAME = '[data-build~="frame"]';
 
 // Timing: "start early, finish fast". A part starts as soon as its top enters
 // the screen and every step takes 0.4-0.5s, so text is readable long before
-// it reaches the middle of the screen, even for fast scrollers.
+// it reaches the middle of the screen. A very fast scroller can still outrun
+// that, so a part that is still building when its top passes SCROLL_FINISH
+// jumps straight to its finished look.
 const SCROLL_START = "top 95%";
+const SCROLL_FINISH = "top 70%";
 const SCROLL_PART_STEP = 0.04;
 
 // play="load": start times in seconds. Loose parts go first, one after
@@ -54,6 +61,9 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
       mm.add(MOTION_OK, (context) => {
         const root = rootRef.current;
         const splits = [];
+        const timelines = new Map();
+        const played = new Set();
+        let idleId;
 
         // A "part" builds on its own: a card with everything inside it,
         // or a marked element that is not inside a card.
@@ -62,9 +72,10 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
           .toArray("[data-build]", root)
           .filter((element) => !element.matches(FRAME) && !element.parentElement.closest(FRAME));
 
-        // Builds and plays the timeline of one part. Named, so GSAP cleans up
-        // the animations it makes later (after the fonts load or on scroll).
-        const playPart = context.add("playPart", (part, delay) => {
+        // Makes the paused timeline of one part (once). Named, so GSAP cleans up
+        // the animations it makes later (after the fonts load or when idle).
+        const preparePart = context.add("preparePart", (part) => {
+          if (timelines.has(part)) return timelines.get(part);
           const isFrame = part.matches(FRAME);
           const find = (step) => {
             if (isFrame) return gsap.utils.toArray(`[data-build~="${step}"]`, part);
@@ -75,11 +86,12 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
           splits.push(...partSplits);
 
           const timeline = gsap.timeline({
-            delay,
+            paused: true,
             defaults: { ease: "power3.out" },
             // Give the text back to the browser so it wraps again on resize.
             onComplete: () => partSplits.forEach((split) => split.revert()),
           });
+          timelines.set(part, timeline);
           const start = isFrame ? 0.1 : 0;
 
           if (isFrame) {
@@ -104,7 +116,31 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
           if (pops.length) {
             timeline.to(pops, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.04 }, start + 0.1);
           }
+
+          // Read every start value now (end, then back to the start without
+          // events), so playing it later does not measure the page.
+          timeline.progress(1, true).progress(0, true);
+          return timeline;
         });
+
+        // Plays a part once (the batch can fire after a fast scroller forced the end).
+        function playPart(part, delay) {
+          if (played.has(part)) return;
+          played.add(part);
+          preparePart(part).delay(delay).restart(true);
+        }
+
+        // Prepares the parts while the browser has nothing else to do: as many
+        // as fit in the idle time, or one at a time where there is no idle API.
+        function prepareWhenIdle(queue) {
+          if (!queue.length) return;
+          const whenIdle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 50));
+          idleId = whenIdle((deadline) => {
+            do preparePart(queue.shift());
+            while (queue.length && deadline?.timeRemaining() > 4);
+            prepareWhenIdle(queue);
+          });
+        }
 
         // Text is split after the fonts load, so the lines match the real wrap.
         const startBuild = context.add("startBuild", () => {
@@ -125,11 +161,26 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
             once: true,
             onEnter: (batch) => batch.forEach((part, index) => playPart(part, index * SCROLL_PART_STEP)),
           });
+          parts.forEach((part) => {
+            ScrollTrigger.create({
+              trigger: part,
+              start: SCROLL_FINISH,
+              once: true,
+              onEnter: () => {
+                played.add(part);
+                preparePart(part).progress(1);
+              },
+            });
+          });
+          prepareWhenIdle([...parts]);
         });
 
         document.fonts.ready.then(startBuild);
 
-        return () => splits.forEach((split) => split.revert());
+        return () => {
+          (window.cancelIdleCallback ?? clearTimeout)(idleId);
+          splits.forEach((split) => split.revert());
+        };
       });
     },
     { scope: rootRef },

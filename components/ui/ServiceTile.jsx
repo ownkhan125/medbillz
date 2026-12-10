@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import TiltCard from "@/components/ui/TiltCard";
 import { cn } from "@/lib/cn";
 
 /*
   One tile of the services bento mosaic: icon, eyebrow, title, text and a
-  "Learn more" link. Styles are in styles/services.css.
+  "Learn more" link, on a tilting glass card. Styles are in styles/services.css.
 
   size: "small" (1 cell), "tall" (2 rows), "large" (2 columns x 2 rows).
   tone: "surface" (white card), "muted" (soft fill), "primary" (navy).
@@ -24,7 +25,7 @@ const sizeClasses = {
 };
 
 const toneClasses = {
-  surface: "service-tile-surface",
+  surface: "",
   muted: "service-tile-muted",
   primary: "service-tile-primary",
 };
@@ -42,21 +43,25 @@ export default function ServiceTile({
 }) {
   return (
     <article className={cn("service-tile", sizeClasses[size], toneClasses[tone], className)} data-fly={from}>
-      <div className="service-tile-top">
-        <span className="service-tile-icon">
-          <Icon aria-hidden="true" />
-        </span>
-        <p className="eyebrow service-tile-eyebrow">{eyebrow}</p>
-      </div>
+      <TiltCard className="service-tile-card">
+        <div className="service-tile-top">
+          <span className="service-tile-icon">
+            <Icon aria-hidden="true" />
+          </span>
+          <p className="eyebrow service-tile-eyebrow">{eyebrow}</p>
+        </div>
 
-      <div className="service-tile-body">
-        <h3 className={size === "large" ? "heading-3" : "heading-5"}>{title}</h3>
-        <p className={cn("service-tile-text", size === "large" ? "body-text" : "small-text")}>{children}</p>
-        <Link href={href} className="service-tile-link">
-          Learn more
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
-      </div>
+        <div className="service-tile-body">
+          <h3 className={size === "large" ? "heading-3" : "heading-5"} data-tilt-lift>
+            {title}
+          </h3>
+          <p className={cn("service-tile-text", size === "large" ? "body-text" : "small-text")}>{children}</p>
+          <Link href={href} className="service-tile-link">
+            Learn more
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+      </TiltCard>
     </article>
   );
 }

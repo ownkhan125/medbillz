@@ -12,8 +12,10 @@
     --panel-card      fill for a card or tile that sits on the panel
     --panel-line      thin lines and dividers
 
-  The darkening of a covered panel (--panel-shade, 0 to 0.35) is set by
-  <StackDeck /> while the next panel slides over it.
+  The darkening of a covered panel is the opacity of .panel-shade (0 to 0.35),
+  set by <StackDeck /> while the next panel slides over it. While that happens
+  the panel gets .is-stacking: it is moved to its own GPU layer, so scaling
+  and darkening do not repaint its content on every frame.
 
   Mobile styles first. Bigger screens are at the bottom of the file.
 */
@@ -30,15 +32,28 @@
   }
 
   /* Dark layer that StackDeck fades in while the panel is covered. */
-  .panel::after {
-    content: "";
+  .panel-shade {
     position: absolute;
     inset: 0;
     z-index: 20;
     border-radius: inherit;
     background-color: var(--color-inverse);
-    opacity: var(--panel-shade, 0);
+    opacity: 0;
+    visibility: hidden;
     pointer-events: none;
+  }
+
+  /* While the panel is covered (.is-stacking, set by <StackDeck />) the
+     scaling and darkening run on the GPU only, without repainting. The rest of
+     the time the shade is hidden: a page-tall layer costs GPU work on every
+     scroll frame. */
+  .panel.is-stacking {
+    will-change: transform;
+  }
+
+  .panel.is-stacking .panel-shade {
+    visibility: visible;
+    will-change: opacity;
   }
 
   /* ---------- Tones ---------- */

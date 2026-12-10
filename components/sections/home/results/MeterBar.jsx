@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 export default function MeterBar({ label, value, amount, max, className }) {
   return (
     <li className={cn("meter-bar", className)}>
-      <span className="meter-bar-label">{label}</span>
+      <span>{label}</span>
       <span className="meter-bar-value">{value}</span>
       <span className="meter-bar-track" aria-hidden="true">
         <span className="meter-bar-fill" style={{ "--size": amount / max }} />

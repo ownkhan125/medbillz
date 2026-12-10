@@ -93,9 +93,12 @@
     flex-direction: column;
     gap: 0.375rem;
     padding: 1rem 1.25rem;
-    border-left: 3px solid var(--color-accent);
     border-radius: var(--radius-md);
-    background-color: var(--panel-card);
+  }
+
+  /* Keeps the lime line on the left of the glass box. */
+  .case-study-finding.glass {
+    border-left: 3px solid var(--color-accent);
   }
 
   /* The "screen" with the live counter. */
@@ -104,9 +107,7 @@
     flex-direction: column;
     gap: 1.25rem;
     padding: 1.5rem;
-    border: 1px solid var(--panel-line);
     border-radius: var(--radius-3xl);
-    background-color: var(--panel-card);
   }
 
   .case-monitor-head {
@@ -137,13 +138,18 @@
     gap: 0.75rem;
   }
 
+  /* The cell dims and pops (GSAP); the glass card inside tilts. */
   .stat-pop {
     display: flex;
+  }
+
+  .stat-pop-card {
+    display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.875rem;
-    border: 1px solid var(--panel-line);
-    border-radius: var(--radius-xl);
+    border-radius: 1rem;
   }
 
   .stat-pop-value {
@@ -401,9 +407,6 @@
     flex-direction: column;
     gap: 1.25rem;
     padding: 1.5rem;
-    border: 1px solid var(--panel-line);
-    border-radius: var(--radius-3xl);
-    background-color: var(--panel-card);
   }
 
   .analytics-figure {
@@ -685,6 +688,8 @@
       border: 1px solid var(--panel-line);
       border-radius: 9999px;
       background-color: var(--color-inverse);
+      /* A halo in the panel colour hides the chapters in the gap below the header. */
+      box-shadow: 0 0 0 1rem var(--color-inverse);
     }
 
     .chapter-index-list {
@@ -708,11 +713,6 @@
       bottom: 0.3rem;
       left: 1.25rem;
       width: calc(100% - 2.5rem);
-    }
-
-    .results-chapter + .results-chapter {
-      margin-top: 7rem;
-      padding-top: 7rem;
     }
 
     .case-study-grid {
@@ -774,6 +774,17 @@
 
     .stack-bar {
       height: 5rem;
+    }
+
+    /* The tall card: the split bar grows into a big block that fills the card. */
+    .analytics-tile-causes .analytics-chart {
+      flex: 1;
+    }
+
+    .analytics-tile-causes .stack-bar {
+      flex: 1;
+      height: auto;
+      min-height: 5rem;
     }
 
     .code-column-track {

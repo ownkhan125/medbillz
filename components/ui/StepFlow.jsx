@@ -22,7 +22,8 @@ import { gsap, ScrollTrigger, useGSAP, MOTION_OK, getHeaderHeight } from "@/lib/
 */
 
 // A bullet becomes active when it reaches this height of the screen.
-const ACTIVE_AT = "70%";
+const ACTIVE_AT = "85%";
+const SETTLE_AT = "65%";
 
 export default function StepFlow({ aside, className, children }) {
   const rootRef = useRef(null);
@@ -65,10 +66,10 @@ export default function StepFlow({ aside, className, children }) {
               trigger: list,
               start: () => `top+=${centres[0]} ${ACTIVE_AT}`,
               end: () => `top+=${centres.at(-1)} ${ACTIVE_AT}`,
-              scrub: 0.3,
+              scrub: true,
               invalidateOnRefresh: true,
             },
-            // Uses the same smoothed progress as the line, so a step pops up
+            // Uses the same progress as the line, so a step pops up
             // exactly when the line reaches its bullet.
             onUpdate() {
               const progress = this.progress();
@@ -80,6 +81,12 @@ export default function StepFlow({ aside, className, children }) {
             },
           },
         );
+
+        // A fast scroller can outrun the pop-up. Past SETTLE_AT the step skips
+        // its transition, so text in the upper part of the screen is never half shown.
+        steps.forEach((step) => {
+          ScrollTrigger.create({ trigger: step, start: `top ${SETTLE_AT}`, toggleClass: "is-settled" });
+        });
 
         return () => steps.forEach((step) => step.classList.remove("is-active"));
       });

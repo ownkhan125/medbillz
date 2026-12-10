@@ -1,5 +1,6 @@
 import { BadgeCheck, ChartColumn, FileText, HandCoins, Headset, RefreshCw, ShieldCheck, Tags } from "lucide-react";
 import Container from "@/components/ui/Container";
+import GlassBlobs from "@/components/ui/GlassBlobs";
 import Panel from "@/components/ui/Panel";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ServiceTile from "@/components/ui/ServiceTile";
@@ -8,6 +9,7 @@ import ServiceMosaic from "@/components/sections/home/services/ServiceMosaic";
 export default function ServicesSection() {
   return (
     <Panel id="services" tone="light">
+      <GlassBlobs />
       <Container>
         <SectionHeader
           eyebrow="Services"

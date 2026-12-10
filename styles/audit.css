@@ -42,9 +42,10 @@
     flex-direction: column;
     padding: 0.5rem 1.25rem;
     border-radius: var(--radius-3xl);
-    background-color: var(--color-primary);
     color: var(--color-primary-foreground);
-    box-shadow: var(--shadow-elegant);
+    /* Navy glass: nearly solid, so the white text keeps its contrast. */
+    --glass-fill: color-mix(in srgb, var(--color-primary) 92%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 8%, transparent);
   }
 
   .audit-check {
@@ -159,7 +160,7 @@
 
     .audit-intro {
       grid-column: 1 / span 5;
-      justify-content: space-between;
+      align-self: center;
     }
 
     .audit-checks {

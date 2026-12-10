@@ -66,9 +66,7 @@
     display: grid;
     gap: 1.5rem;
     padding: 1.5rem;
-    border: 1px solid var(--panel-line, var(--color-border));
     border-radius: var(--radius-3xl);
-    background-color: var(--panel-card, var(--color-surface));
   }
 
   .result-card-head {
@@ -227,12 +225,12 @@
       overflow-x: auto;
     }
 
-    /* The first card lines up with the page container (80rem wide). */
+    /* The first card lines up with the page container (var(--container-width)). */
     .h-track-rail {
       display: flex;
       width: max-content;
       gap: 2rem;
-      padding-inline: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+      padding-inline: max(var(--container-pad), calc((100% - var(--container-width)) / 2 + var(--container-pad)));
     }
 
     .h-track-item {
@@ -277,7 +275,7 @@
     .h-track-bar {
       display: block;
       height: 2px;
-      margin: 2.5rem max(2rem, calc((100% - 80rem) / 2 + 2rem)) 0;
+      margin: 2.5rem max(var(--container-pad), calc((100% - var(--container-width)) / 2 + var(--container-pad))) 0;
       background-color: var(--panel-line, var(--color-border));
     }
 

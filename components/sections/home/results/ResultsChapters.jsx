@@ -95,7 +95,7 @@ export default function ResultsChapters({ chapters, className, children }) {
         </ol>
       </nav>
 
-      <div ref={bodyRef} className="results-chapters-body">
+      <div ref={bodyRef}>
         {children}
       </div>
     </div>

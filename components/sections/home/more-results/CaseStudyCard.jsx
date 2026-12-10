@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
+import TiltCard from "@/components/ui/TiltCard";
 
 /*
-  One wide case study card for the more results track: specialty and title on
+  One wide glass case study card (tilts toward the mouse) for the more results track: specialty and title on
   the left, the short story and link on the right, the result numbers in a
   strip along the bottom. Put the numbers in `stats` with <Stat data-build="pop" />.
   Builds with the <BuildOnScroll> around the track. Styles are in styles/track.css.
@@ -16,12 +17,12 @@ import { cn } from "@/lib/cn";
 */
 export default function CaseStudyCard({ specialty, title, href, stats, className, children }) {
   return (
-    <article className={cn("result-card", className)} data-build="frame">
+    <TiltCard as="article" className={cn("result-card", className)} data-build="frame">
       <div className="result-card-head">
         <p className="eyebrow result-card-specialty" data-build="fill">
           {specialty}
         </p>
-        <h3 className="result-card-title" data-build="text">
+        <h3 className="result-card-title" data-build="text" data-tilt-lift>
           {title}
         </h3>
       </div>
@@ -35,6 +36,6 @@ export default function CaseStudyCard({ specialty, title, href, stats, className
         </Link>
       </div>
       <div className="result-card-stats">{stats}</div>
-    </article>
+    </TiltCard>
   );
 }

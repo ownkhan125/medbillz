@@ -1,4 +1,5 @@
 import StackDeck from "@/components/animations/StackDeck";
+import HeaderGlass from "@/components/layout/HeaderGlass";
 import AuditSection from "@/components/sections/home/AuditSection";
 import FaqSection from "@/components/sections/home/FaqSection";
 import HeroSection from "@/components/sections/home/HeroSection";
@@ -18,6 +19,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <StackDeck>
+      <HeaderGlass />
       <HeroSection />
       <ResultsSection />
       <ServicesSection />
