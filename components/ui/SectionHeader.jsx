@@ -12,7 +12,8 @@ import { cn } from "@/lib/cn";
   below the text and may use data-build too.
   It has its own <BuildOnScroll>, so do not put it inside another one.
 
-  Align: "left" (default) or "center".
+  Align: "left" (default), "center", or "split" (desktop: title on the
+  left, text and children on the right, so a short block fills the width).
 
   Usage:
     <SectionHeader
@@ -23,7 +24,7 @@ import { cn } from "@/lib/cn";
 */
 export default function SectionHeader({ eyebrow, title, text, align = "left", className, children }) {
   return (
-    <BuildOnScroll className={cn("section-header", align === "center" && "section-header-center", className)}>
+    <BuildOnScroll className={cn("section-header", align !== "left" && `section-header-${align}`, className)}>
       {eyebrow && (
         <p className="eyebrow section-header-eyebrow" data-build="fill">
           {eyebrow}

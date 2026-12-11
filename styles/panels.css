@@ -170,5 +170,39 @@
     .section-header {
       gap: 1.5rem;
     }
+
+    /* Split: title on the left, text and buttons on the right. */
+    .section-header-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: 4rem;
+    }
+
+    .section-header-split > * {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .section-header-split > .particle-heading {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+
+    /* Heading and only a button (<StatementPanel /> without text): the
+       button at the right, level with the middle of the heading. */
+    .section-header-cta {
+      align-items: center;
+    }
+
+    .section-header-cta > .particle-heading {
+      grid-row: 1;
+      justify-self: start;
+    }
+
+    .section-header-cta > * {
+      grid-row: 1;
+      justify-self: end;
+    }
   }
 }

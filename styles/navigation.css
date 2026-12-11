@@ -123,12 +123,15 @@
     translate: -50% 0;
   }
 
-  .nav-menu-wide {
-    width: 34rem;
+  /* Closed right after a link in it was clicked (<NavDropdown />). */
+  .nav-dropdown.is-closed .nav-menu {
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% 0.5rem;
   }
 
-  .nav-menu-wide .nav-menu-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .nav-dropdown.is-closed .nav-dropdown-icon {
+    rotate: 0deg;
   }
 
   .nav-menu-eyebrow {

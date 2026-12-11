@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import BuildOnScroll from "@/components/animations/BuildOnScroll";
-import Button from "@/components/ui/Button";
 import Text from "@/components/ui/Text";
 import ReportRow from "@/components/sections/home/results/ReportRow";
 import { getChapterTop } from "@/lib/getChapterTop";
@@ -62,9 +61,6 @@ export default function WeeklyReportPanel() {
           <Text data-build="text">
             Most billing companies send totals. We send the claim-level story straight from the ERA or payer portal.
           </Text>
-          <Button href="/resources/sample-weekly-billing-report" variant="inverse" data-build="fill">
-            Download Sample Report
-          </Button>
           <Text size="sm" className="weekly-footnote" data-build="text">
             Rows from a real Medbillz report, with patient and payer details removed.
           </Text>

@@ -1,0 +1,453 @@
+/*
+  Forms, the booking popup and toast messages.
+
+  - .form-card         light glass card around a form (light on every panel,
+                       also on the dark hero, so fields always read the same)
+  - <FormField />      .form-field, .form-label, .form-control, .form-hint
+  - .form-grid         fields in one column, two from sm (.form-field-wide spans both)
+  - .form-actions      submit button + small note under it
+  - <FormSuccess />    .form-success (shown after sending), .form-summary
+  - <BookingDialog />  .booking-dialog, .booking-panel, .booking-body
+  - <BookingCalendar />  .booking-calendar, .booking-day
+  - <Toasts />         .toast, .toast-success, .toast-error
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Form card ---------- */
+
+  /* The light color roles, whatever the tone of the panel around them
+     (the booking popup and a form card can sit in the dark hero). */
+  .form-card,
+  .booking-dialog {
+    --color-heading: var(--color-navy-800);
+    --color-foreground: var(--color-neutral-900);
+    --color-muted: var(--color-neutral-600);
+    --color-border: var(--color-neutral-200);
+  }
+
+  .form-card {
+    /* Light glass, whatever the panel's tone. */
+    --glass-fill: color-mix(in srgb, var(--color-surface) 94%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 70%, transparent);
+    --glass-edge-top: color-mix(in srgb, var(--color-white) 60%, transparent);
+    --glass-edge-side: color-mix(in srgb, var(--color-white) 30%, transparent);
+    --glass-edge-bottom: color-mix(in srgb, var(--color-white) 12%, transparent);
+    --glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--color-white) 60%, transparent);
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: var(--radius-3xl);
+    color: var(--color-foreground);
+  }
+
+  .form-intro {
+    color: var(--color-muted);
+  }
+
+  /* ---------- Fields ---------- */
+
+  .form-grid {
+    display: grid;
+    gap: 1.125rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4375rem;
+    min-width: 0;
+  }
+
+  .form-label {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .form-control {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.9375rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    font-size: 1rem;
+    color: var(--color-foreground);
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+
+  .form-control::placeholder {
+    color: var(--color-neutral-400);
+  }
+
+  .form-control:hover {
+    border-color: var(--color-neutral-300);
+  }
+
+  .form-control:focus {
+    border-color: var(--color-navy-400);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ring) 45%, transparent);
+  }
+
+  textarea.form-control {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  /* A small arrow on the right of a select. */
+  select.form-control {
+    padding-right: 2.5rem;
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+      linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+    background-position:
+      right 1.25rem center,
+      right 0.9375rem center;
+    background-size: 0.3125rem 0.3125rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  .form-hint {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-note {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  /* ---------- After sending ---------- */
+
+  .form-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .form-success-icon {
+    width: 3rem;
+    height: 3rem;
+    padding: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .form-success-text {
+    max-width: 36rem;
+    color: var(--color-muted);
+  }
+
+  .form-summary {
+    display: grid;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface-muted);
+    font-size: 0.9375rem;
+  }
+
+  .form-summary div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .form-summary dt {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  /* ---------- Booking popup ---------- */
+
+  .booking-dialog {
+    width: min(100% - 2rem, 58rem);
+    max-width: none;
+    max-height: calc(100svh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-3xl);
+    background-color: var(--color-surface);
+    color: var(--color-foreground);
+    box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--color-navy-950) 70%, transparent);
+  }
+
+  .booking-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--color-navy-950) 65%, transparent);
+  }
+
+  .booking-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .booking-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .booking-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-surface-muted);
+    color: var(--color-heading);
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+
+  .booking-close:hover {
+    background-color: var(--color-border);
+  }
+
+  .booking-close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .booking-body {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .booking-when {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .booking-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .booking-slots p {
+    grid-column: 1 / -1;
+  }
+
+  .booking-slot {
+    min-height: 2.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+
+  .booking-slot:hover {
+    border-color: var(--color-navy-400);
+  }
+
+  .booking-slot.is-selected {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  /* ---------- Calendar ---------- */
+
+  .booking-calendar {
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+  }
+
+  .booking-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .booking-calendar-month {
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  .booking-calendar-nav {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+
+  .booking-calendar-nav:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  .booking-calendar-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .booking-calendar-nav svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .booking-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .booking-weekday {
+    padding-block: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .booking-day {
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+    cursor: pointer;
+  }
+
+  .booking-day:hover {
+    background-color: var(--color-accent-soft);
+  }
+
+  .booking-day:disabled {
+    color: var(--color-neutral-300);
+    background-color: transparent;
+    cursor: default;
+  }
+
+  .booking-day.is-selected {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .booking-day:focus-visible,
+  .booking-slot:focus-visible,
+  .booking-calendar-nav:focus-visible,
+  .booking-close:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Toasts ---------- */
+
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-elegant);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
+  .toast-error {
+    border-left-color: var(--color-danger);
+  }
+
+  .toast-success [data-icon] {
+    color: var(--color-lime-600);
+  }
+
+  .toast-error [data-icon] {
+    color: var(--color-danger);
+  }
+
+  /* The popup fades and rises in (only when motion is allowed). */
+  @media (prefers-reduced-motion: no-preference) {
+    .booking-dialog[open] {
+      animation: booking-in 250ms ease-out;
+    }
+
+    @keyframes booking-in {
+      from {
+        opacity: 0;
+        translate: 0 1rem;
+      }
+    }
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .form-card {
+      padding: 2rem;
+    }
+
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1rem;
+    }
+
+    .form-field-wide,
+    .form-actions {
+      grid-column: 1 / -1;
+    }
+
+    .booking-panel {
+      padding: 2rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    .form-card {
+      padding: 2.5rem;
+    }
+
+    .booking-body {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+}

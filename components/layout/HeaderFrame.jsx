@@ -13,7 +13,30 @@ import { cn } from "@/lib/cn";
 */
 
 // Pages whose first section is the dark hero.
-const CLEAR_HEADER_PATHS = ["/"];
+const CLEAR_HEADER_PATHS = [
+  "/",
+  "/about",
+  "/how-we-work",
+  "/weekly-reporting",
+  "/free-billing-audit",
+  "/get-started",
+  "/contact",
+  "/faq",
+  "/services",
+  "/services/medical-billing-management",
+  "/services/revenue-cycle-management",
+  "/services/medical-coding",
+  "/services/medical-credentialing",
+  "/services/accounts-receivable",
+  "/services/front-office-management",
+  "/services/billing-analytics",
+  "/specialties",
+  "/resources",
+  "/case-study",
+  "/privacy-hipaa",
+  "/privacy-policy",
+  "/thank-you",
+];
 
 export default function HeaderFrame({ className, children }) {
   const clear = CLEAR_HEADER_PATHS.includes(usePathname());

@@ -85,46 +85,14 @@ export default function Header() {
               note="Backlog & appeals"
             />
             <NavMenuLink
-              href="/services/eligibility-prior-authorization"
-              title="Eligibility & Prior Authorization"
-              note="Done before visit"
-            />
-            <NavMenuLink
               href="/services/front-office-management"
               title="Virtual Front Office"
               note="Intake, scheduling, calls"
             />
           </NavDropdown>
-          <NavDropdown
-            label="Specialties"
-            href="/specialties"
-            eyebrow="18+ clinical specialties"
-            columns={2}
-            footer={
-              <Link href="/specialties" className="nav-menu-footer">
-                View All 18+ Specialties
-              </Link>
-            }
-          >
-            <NavMenuLink href="/specialties" title="Mental & Behavioral Health" />
-            <NavMenuLink href="/specialties" title="Nephrology" />
-            <NavMenuLink href="/specialties" title="Cardiology" />
-            <NavMenuLink href="/specialties" title="Internal Medicine & Primary Care" />
-            <NavMenuLink href="/specialties" title="Pediatrics" />
-            <NavMenuLink href="/specialties" title="Orthopedics" />
-            <NavMenuLink href="/specialties" title="Physical Therapy" />
-            <NavMenuLink href="/specialties" title="Chiropractic" />
-            <NavMenuLink href="/specialties" title="Urgent Care" />
-            <NavMenuLink href="/specialties" title="Gastroenterology" />
-            <NavMenuLink href="/specialties" title="Pain Management" />
-            <NavMenuLink href="/specialties" title="OB/GYN" />
-            <NavMenuLink href="/specialties" title="Dermatology" />
-            <NavMenuLink href="/specialties" title="Neurology" />
-            <NavMenuLink href="/specialties" title="Pulmonology" />
-            <NavMenuLink href="/specialties" title="Oncology" />
-            <NavMenuLink href="/specialties" title="Urology" />
-            <NavMenuLink href="/specialties" title="Podiatry" />
-          </NavDropdown>
+          <Link href="/specialties" className="nav-link">
+            Specialties
+          </Link>
           <Link href="/how-we-work" className="nav-link">
             How We Work
           </Link>

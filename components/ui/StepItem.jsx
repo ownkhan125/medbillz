@@ -2,7 +2,8 @@ import { cn } from "@/lib/cn";
 
 /*
   One step inside <StepFlow />: a bullet on the line, a big number, the title
-  with an optional small `label` (for example when it happens) and the text.
+  with an optional small `label` (for example when it happens) and the
+  text (optional: a short step can be its title alone).
 
   Usage:
     <StepItem number="01" title="Sign up" label="Day 0">You sign and we send a short checklist.</StepItem>
@@ -16,9 +17,9 @@ export default function StepItem({ number, title, label, className, children }) 
         <h3 className="heading-4 process-step-title">
           {title}
           {label && " "}
-          {label &&<span className="process-step-label">{label}</span>}
+          {label && <span className="process-step-label">{label}</span>}
         </h3>
-        <p className="body-text process-step-text">{children}</p>
+        {children && <p className="body-text process-step-text">{children}</p>}
       </div>
     </li>
   );

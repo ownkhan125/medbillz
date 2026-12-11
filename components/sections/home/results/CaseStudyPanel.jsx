@@ -158,7 +158,7 @@ export default function CaseStudyPanel({ className }) {
         <TimelineMonth label="Sep" note="Medbillz" amount={504135} />
         <TimelineMonth label="Oct" note="Medbillz" amount={488150} />
       </div>
-      <p className="small-text case-timeline-caption">Monthly Collections (Jan–Feb previous, Mar–Oct Medbillz)</p>
+      <p className="small-text case-timeline-caption">Monthly Collections (Jan–Feb previous, Mar–Oct Medbillz) · Peak: 6.1×</p>
     </div>
   );
 }

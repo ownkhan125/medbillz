@@ -10,7 +10,7 @@ import Marquee from "@/components/ui/Marquee";
 import Panel from "@/components/ui/Panel";
 import Text from "@/components/ui/Text";
 import TiltCard from "@/components/ui/TiltCard";
-import HoneycombGlow from "@/components/sections/home/hero/HoneycombGlow";
+import HoneycombGlow from "@/components/ui/HoneycombGlow";
 
 // The first panel of the deck: copy, a bento mosaic of the services and the
 // band of software logos, on a navy mesh gradient with a honeycomb pattern.

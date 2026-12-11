@@ -1,5 +1,5 @@
 import BuildOnScroll from "@/components/animations/BuildOnScroll";
-import FaqSplit from "@/components/sections/home/faq/FaqSplit";
+import FaqSplit from "@/components/ui/FaqSplit";
 import AccordionItem from "@/components/ui/AccordionItem";
 import Container from "@/components/ui/Container";
 import Panel from "@/components/ui/Panel";

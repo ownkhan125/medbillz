@@ -4,8 +4,8 @@ import TiltCard from "@/components/ui/TiltCard";
 import { cn } from "@/lib/cn";
 
 /*
-  One tile of the services bento mosaic: icon, eyebrow, title, text and a
-  "Learn more" link, on a tilting glass card. Styles are in styles/services.css.
+  One tile of the services bento mosaic: icon, eyebrow (optional), title, text and a
+  "Learn more" link (only with `href`), on a tilting glass card. Styles are in styles/services.css.
 
   size: "small" (1 cell), "tall" (2 rows), "large" (2 columns x 2 rows).
   tone: "surface" (white card), "muted" (soft fill), "primary" (navy).
@@ -48,7 +48,7 @@ export default function ServiceTile({
           <span className="service-tile-icon">
             <Icon aria-hidden="true" />
           </span>
-          <p className="eyebrow service-tile-eyebrow">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow service-tile-eyebrow">{eyebrow}</p>}
         </div>
 
         <div className="service-tile-body">
@@ -56,10 +56,12 @@ export default function ServiceTile({
             {title}
           </h3>
           <p className={cn("service-tile-text", size === "large" ? "body-text" : "small-text")}>{children}</p>
-          <Link href={href} className="service-tile-link">
-            Learn more
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
+          {href && (
+            <Link href={href} className="service-tile-link">
+              Learn more
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </TiltCard>
     </article>

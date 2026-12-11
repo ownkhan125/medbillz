@@ -20,6 +20,20 @@ medbillz/
 ├── app/                      # Routes only (pages and layouts)
 │   ├── layout.js             # Root layout: fonts, Header, smooth scroll, Footer
 │   ├── page.js               # Home page "/" (puts the home sections together)
+│   ├── about/page.js         # About Us "/about"
+│   ├── how-we-work/page.js   # How We Work "/how-we-work"
+│   ├── weekly-reporting/page.js  # Weekly Reporting "/weekly-reporting"
+│   ├── free-billing-audit/page.js  # Free Billing Audit (audit request form)
+│   ├── get-started/page.js   # Get Started (practice details form)
+│   ├── contact/page.js       # Contact (message form + booking popup)
+│   ├── faq/page.js           # FAQ "/faq"
+│   ├── services/page.js      # All services "/services"
+│   ├── services/<service>/page.js  # One page per service (medical-billing-management, ...)
+│   ├── specialties/page.js   # Specialties "/specialties"
+│   ├── resources/page.js     # Resources & guides "/resources"
+│   ├── case-study/page.js    # Multi-specialty group case study "/case-study"
+│   ├── privacy-hipaa/page.js, privacy-policy/page.js   # Privacy pages
+│   ├── thank-you/page.js     # Thank you "/thank-you"
 │   └── globals.css           # The only CSS entry file; imports /styles
 │
 ├── components/
@@ -31,33 +45,54 @@ medbillz/
 │   │   └── BuildOnScroll.jsx     # Builds a block: borders -> layout -> text
 │   ├── ui/                   # Small reusable building blocks
 │   │   ├── Button.jsx, Container.jsx, Text.jsx
-│   │   ├── Panel.jsx             # Root of every home section (one card of the deck)
+│   │   ├── Panel.jsx             # Root of every section (one card of the deck)
+│   │   ├── PageHero.jsx          # First panel of an inner page (same look as the home hero)
+│   │   ├── HoneycombGlow.jsx     # Hexagon lines of a hero glow softly
 │   │   ├── SectionHeader.jsx     # Eyebrow + particle title + intro text
 │   │   ├── BentoTile.jsx, ServiceTile.jsx, Stat.jsx, LogoChip.jsx
 │   │   ├── AccordionItem.jsx, HorizontalTrack.jsx, Marquee.jsx
 │   │   ├── TiltCard.jsx, GlassBlobs.jsx   # Glass cards and the shapes behind them
-│   │   └── StepFlow.jsx, StepItem.jsx   # Split screen with a step line
+│   │   ├── StepFlow.jsx, StepItem.jsx   # Split screen with a step line
+│   │   ├── FaqSplit.jsx          # FAQ split screen (pinned heading)
+│   │   ├── AuditChecklist.jsx, AuditCheck.jsx   # Navy check board (ticks on scroll)
+│   │   ├── FeatureCard.jsx       # Glass card with icon, title and text
+│   │   ├── TopicCard.jsx         # Small glass card: label, title, short text
+│   │   ├── PointCard.jsx, PointItem.jsx, CalloutCard.jsx   # List card, navy highlight card
+│   │   ├── InfoTable.jsx, InfoRow.jsx   # Table on a glass card (stacked on phones)
+│   │   ├── FaqPanel.jsx, ChecklistPanel.jsx, StatementPanel.jsx   # Ready-made panels
+│   │   ├── ServiceMosaic.jsx     # Service tiles fly in on scroll
+│   │   ├── YouTubeVideo.jsx      # Video that loads only when clicked
+│   │   ├── FormField.jsx, FormSuccess.jsx   # Form field, message after sending
+│   │   └── BookingButton.jsx, BookingDialog.jsx, BookingCalendar.jsx   # Book a call popup
 │   ├── layout/               # Parts shown on every page
 │   │   ├── Header.jsx, NavDropdown.jsx, NavMenuLink.jsx, MobileMenu.jsx
-│   │   ├── HeaderFrame.jsx       # <header>: clear over the dark hero
+│   │   ├── HeaderFrame.jsx       # <header>: clear over the dark hero (list of paths)
 │   │   ├── HeaderGlass.jsx       # Clear header over the hero, glass after scrolling
+│   │   ├── Toasts.jsx            # Short messages after a form action (sonner)
 │   │   └── Footer.jsx
 │   └── sections/             # Page sections, one folder per page
+│       ├── about/                # AboutHero, MissionVision, WhatSetsUsApart, Commitment
+│       ├── how-we-work/          # Hero, OnboardingProcess, OnboardingChecklist, Expectations, Faq
+│       ├── weekly-reporting/     # Hero, ReportContents, WhyWeekly
+│       ├── free-billing-audit/   # Hero, WhatWeCheck, WhatYouGet, AuditRequest (+ form)
+│       ├── get-started/          # Hero, PracticeDetails (+ form)
+│       ├── contact/              # Hero (+ ContactForm)
+│       ├── faq/, specialties/, resources/, case-study/
+│       ├── privacy-hipaa/, privacy-policy/, thank-you/
+│       ├── services/             # The /services page, plus one folder per service page
 │       └── home/
 │           ├── HeroSection.jsx, ResultsSection.jsx, ServicesSection.jsx
 │           ├── HowWeWorkSection.jsx, MoreResultsSection.jsx, TeamSection.jsx
 │           ├── AuditSection.jsx, FaqSection.jsx
-│           ├── hero/             # HoneycombGlow (hexagon lines glow softly)
 │           ├── results/          # Chapters, case study timeline, weekly report, analytics
-│           ├── services/         # ServiceMosaic (tiles fly in on scroll)
 │           ├── more-results/     # CaseStudyCard
-│           ├── team/             # TeamStage (pinned photo), TeamMember
-│           ├── audit/            # AuditChecklist (ticks on scroll), AuditCheck
-│           └── faq/              # FaqSplit (pinned heading)
+│           └── team/             # TeamStage (pinned photo), TeamMember
 │
 ├── lib/                      # Plain JavaScript helpers (no UI)
 │   ├── cn.js                 # Joins class names
 │   ├── getChapterTop.js      # Pin offset below the results chapter index
+│   ├── submitForm.js         # Sends a form to NEXT_PUBLIC_FORM_ENDPOINT (not set yet)
+│   ├── getOpenSlots.js       # Call times from NEXT_PUBLIC_BOOKING_SLOTS_ENDPOINT (not set yet)
 │   ├── gsap.js               # GSAP + plugins, getHeaderHeight(), registered once
 │   └── whenIdle.js           # Runs slow preparation work when the browser is idle
 │
@@ -76,12 +111,14 @@ medbillz/
 │   ├── track.css             # Horizontal track and case study cards (more results)
 │   ├── people.css            # Team stage
 │   ├── audit.css             # Audit panel and the FAQ split screen
+│   ├── pages.css             # Inner pages: page hero, photo, video, cards, tables, forms layout, case study
+│   ├── forms.css             # Form fields, booking popup, toasts
 │   ├── accordion.css         # FAQ accordion
 │   ├── glass.css             # .glass utility, tilt cards, glass buttons/header
 │   └── animations.css        # Particle heading, build steps, marquee
 │
 ├── public/
-│   └── images/               # Logos, software/ logos, team/ photos
+│   └── images/               # Logos, software/ logos, team/ photos, about/, weekly-reporting/
 │
 └── .claude/skills/           # AI assistant skills (Playwright browser testing)
 ```
@@ -92,6 +129,8 @@ medbillz/
 | ------------------------------- | --------------------------------------------- |
 | Text in a home page section     | `components/sections/home/<Name>Section.jsx`  |
 | Order of the home sections      | `app/page.js`                                 |
+| Text on an inner page           | `components/sections/<page>/<Name>Section.jsx` |
+| Header clear over a page hero   | `CLEAR_HEADER_PATHS` in `components/layout/HeaderFrame.jsx` |
 | Title block of a section        | the `<SectionHeader />` props in that section |
 | Case study timeline (months)    | `components/sections/home/results/CaseStudyPanel.jsx` |
 | Results chapter index           | `components/sections/home/ResultsSection.jsx` (`chapters` prop) |
@@ -482,8 +521,12 @@ it stays hidden.
 ### A new page
 
 1. Create `app/about/page.js` (the folder name becomes the URL: `/about`).
-2. Create its sections in `components/sections/about/`.
-3. Put the sections together in `app/about/page.js` and add its `metadata`.
+2. Create its sections in `components/sections/about/`. The first one is a
+   `<PageHero>` (end the title with `<GlitchText className="heading-accent">`),
+   every other one a `<Panel>` like on the home page.
+3. Put the sections together in `app/about/page.js` inside `<StackDeck>`
+   with `<HeaderGlass />`, and add its `metadata`.
+4. Add the path to `CLEAR_HEADER_PATHS` in `components/layout/HeaderFrame.jsx`.
 
 ### A new reusable style
 

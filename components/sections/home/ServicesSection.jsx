@@ -4,7 +4,7 @@ import GlassBlobs from "@/components/ui/GlassBlobs";
 import Panel from "@/components/ui/Panel";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ServiceTile from "@/components/ui/ServiceTile";
-import ServiceMosaic from "@/components/sections/home/services/ServiceMosaic";
+import ServiceMosaic from "@/components/ui/ServiceMosaic";
 
 export default function ServicesSection() {
   return (
@@ -86,7 +86,6 @@ export default function ServicesSection() {
             icon={ShieldCheck}
             eyebrow="Pre-visit verification"
             title="Eligibility & Prior Auth"
-            href="/services/eligibility-prior-authorization"
             size="tall"
             tone="muted"
             from="right"

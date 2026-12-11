@@ -1,0 +1,924 @@
+/*
+  Inner pages (About, How We Work, Weekly Reporting...).
+
+  - <PageHero />      .page-hero-single (title and text without media),
+                      .page-hero-media (photo or video on the right)
+  - About hero        .founders-photo (founders photo + caption)
+  - <YouTubeVideo />  .video-frame, .video-poster, .video-play, .hero-video
+  - <FeatureCard />   .feature-grid, .feature-card (glass card with an icon)
+  - <InfoTable />     .info-table (two columns on a glass card)
+  - Last panel        .page-closing (heading + text, then the call to action)
+  - .text-card-grid   two glass cards side by side, each a <SectionHeader>
+  - .form-layout      a form card next to its intro (.form-layout-aside)
+  - .promise-list     small icon + title + text points (audit request)
+  - .side-card        glass cards beside a form, .side-list, .side-call
+  - .text-link        a link inside a paragraph, with an arrow
+  - <TopicCard />     .topic-grid (2 to 4 columns), .topic-stack, .topic-card
+  - <PointCard />     a .side-card with a .side-list; <CalloutCard /> .callout-figure
+  - Case study        .case-feature (resources), .case-columns, .case-stats,
+                      .revenue-chart (bars of the monthly revenue)
+  - .page-quote       a quote in a closing panel
+
+  The hero look itself (mesh, honeycomb, glow, glass) comes from .hero-panel
+  in styles/hero.css.
+
+  Mobile styles first. Bigger screens are at the bottom of the file.
+*/
+@layer components {
+  /* ---------- Page hero ---------- */
+
+  .page-hero-single .hero-copy {
+    max-width: 80rem;
+  }
+
+  .page-hero-media {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---------- About: founders photo ---------- */
+
+  .founders-photo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    width: 100%;
+    max-width: 30rem;
+    border-radius: var(--radius-3xl);
+  }
+
+  .founders-photo-frame {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--glass-edge-side);
+    border-top-color: var(--glass-edge-top);
+    border-radius: var(--radius-3xl);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .founders-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+  }
+
+  .founders-photo-caption,
+  .hero-video-caption {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  /* ---------- Video ---------- */
+
+  .hero-video {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    width: 100%;
+    border-radius: var(--radius-3xl);
+  }
+
+  .video-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--glass-edge-side);
+    border-top-color: var(--glass-edge-top);
+    border-radius: var(--radius-3xl);
+    background-color: var(--color-navy-950);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .video-frame iframe,
+  .video-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-poster {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .video-poster img {
+    object-fit: cover;
+  }
+
+  .video-play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--color-navy-950) 80%, transparent);
+    transition: transform 200ms ease;
+  }
+
+  .video-play svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.1875rem;
+    fill: currentColor;
+  }
+
+  .video-poster:hover .video-play {
+    transform: scale(1.08);
+  }
+
+  .video-poster:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: -4px;
+    border-radius: inherit;
+  }
+
+  /* ---------- Feature cards ---------- */
+
+  .feature-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: var(--radius-2xl);
+  }
+
+  .feature-card-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .feature-card-icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .feature-card-text {
+    color: var(--color-muted);
+  }
+
+  /* ---------- Info table ---------- */
+
+  .info-table {
+    padding: 0.25rem 1.25rem;
+    border-radius: var(--radius-3xl);
+  }
+
+  .info-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .info-table th,
+  .info-table td {
+    padding-block: 1.125rem;
+    vertical-align: top;
+  }
+
+  .info-table thead th {
+    padding-block: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--panel-eyebrow);
+  }
+
+  .info-table tbody th,
+  .info-table tbody td {
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .info-table tbody th {
+    width: 40%;
+    padding-right: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .info-table td {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-foreground);
+  }
+
+  /* ---------- Text cards ---------- */
+
+  .text-card-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .text-card {
+    padding: 1.75rem;
+    border-radius: var(--radius-3xl);
+  }
+
+  /* ---------- Form layout ---------- */
+
+  .form-layout {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .form-layout-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .promise-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .promise {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .promise-icon {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.6875rem;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .promise-text,
+  .side-card-text {
+    margin-top: 0.25rem;
+    color: var(--color-muted);
+  }
+
+  .side-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    border-radius: var(--radius-3xl);
+  }
+
+  /* Navy glass card (guarantee), like the check board. */
+  .side-card-dark {
+    --color-heading: var(--color-primary-foreground);
+    --color-muted: var(--color-inverse-muted);
+    --glass-fill: color-mix(in srgb, var(--color-primary) 94%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 8%, transparent);
+    color: var(--color-primary-foreground);
+  }
+
+  .side-card-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-accent);
+  }
+
+  .side-card-eyebrow svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+
+  .side-list li {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .side-list strong {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  .side-list-icon {
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.0625rem;
+    padding: 0.25rem;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .side-call {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+    color: var(--color-muted);
+  }
+
+  .side-call-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+  }
+
+  .side-call-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-lime-600);
+  }
+
+  .side-call-link:hover {
+    text-decoration: underline;
+  }
+
+  /* ---------- Inline link ---------- */
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .text-link svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  /* Lime is too light on the light panels. */
+  .panel-light .text-link,
+  .panel-surface .text-link {
+    color: var(--color-primary);
+  }
+
+  /* ---------- Closing panel ---------- */
+
+  .page-closing {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .page-closing-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .page-closing-line {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  /* ---------- Wide info table ---------- */
+
+  /* Three or more columns: on phones every row is stacked, each text under
+     its column title (data-label). */
+  .info-table-wide thead {
+    display: none;
+  }
+
+  .info-table-wide tr,
+  .info-table-wide th,
+  .info-table-wide td {
+    display: block;
+  }
+
+  .info-table-wide tbody th {
+    width: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .info-table-wide tbody td {
+    padding-block: 0.5rem;
+    border-top: 0;
+  }
+
+  .info-table-wide tbody td:last-child {
+    padding-bottom: 1.125rem;
+  }
+
+  .info-table-wide td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--panel-eyebrow);
+  }
+
+  /* ---------- Topic cards ---------- */
+
+  .topic-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .topic-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* A numbered list of cards (<BuildOnScroll as="ol">). */
+  .topic-flow > li {
+    display: flex;
+  }
+
+  .topic-flow > li > * {
+    flex: 1;
+  }
+
+  .topic-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-2xl);
+  }
+
+  .topic-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--panel-eyebrow);
+  }
+
+  .topic-card-text {
+    color: var(--color-muted);
+  }
+
+  /* ---------- Callout card and quote ---------- */
+
+  .callout-figure {
+    font-size: 3rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .page-quote {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--color-heading);
+  }
+
+  /* ---------- Case study ---------- */
+
+  .case-feature,
+  .case-columns {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .case-columns {
+    gap: 1.5rem;
+  }
+
+  .case-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Navy link card to the case study, like .side-card-dark. */
+  .case-feature-card {
+    --color-heading: var(--color-primary-foreground);
+    --color-muted: var(--color-inverse-muted);
+    --glass-fill: color-mix(in srgb, var(--color-primary) 94%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 8%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 16rem;
+    padding: 2rem;
+    border-radius: var(--radius-3xl);
+    color: var(--color-primary-foreground);
+  }
+
+  .case-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .case-feature-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .case-feature-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .case-feature-meta {
+    color: var(--color-muted);
+  }
+
+  .case-feature-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .case-feature-cta svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .case-stats {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .case-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-2xl);
+  }
+
+  .case-stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--color-heading);
+  }
+
+  .case-stat-highlight {
+    color: var(--panel-eyebrow);
+  }
+
+  .case-stat-label {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .revenue-chart {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-3xl);
+  }
+
+  .revenue-chart-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--panel-eyebrow);
+  }
+
+  .revenue-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* --bar is the month's revenue against the peak month (0 to 1). */
+  .revenue-bar {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) 6.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .revenue-bar-track {
+    height: 0.625rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent) calc(var(--bar) * 100%),
+      var(--panel-line) calc(var(--bar) * 100%)
+    );
+  }
+
+  .revenue-bar-value {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--color-heading);
+  }
+
+  /* ---------- Text cards: smaller titles ---------- */
+
+  .text-card-grid-small .heading-2 {
+    font-size: 1.875rem;
+  }
+
+  /* Tablet (sm) */
+  @media (min-width: 640px) {
+    .video-play {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    .video-play svg {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-card {
+      padding: 2rem;
+    }
+
+    .info-table {
+      padding: 0.5rem 2rem;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding-block: 1.375rem;
+    }
+
+    .info-table tbody th {
+      width: 34%;
+      padding-right: 2rem;
+      font-size: 1.0625rem;
+    }
+
+    .info-table td {
+      font-size: 1rem;
+    }
+
+    .info-table-wide thead {
+      display: table-header-group;
+    }
+
+    .info-table-wide tr {
+      display: table-row;
+    }
+
+    .info-table-wide th,
+    .info-table-wide td {
+      display: table-cell;
+    }
+
+    .info-table-wide tbody th,
+    .info-table-wide tbody td,
+    .info-table-wide tbody td:last-child {
+      padding-block: 1.375rem;
+      border-top: 1px solid var(--panel-line);
+    }
+
+    .info-table-wide td::before {
+      content: none;
+    }
+
+    .info-table-wide tbody th {
+      width: auto;
+    }
+
+    .text-card,
+    .side-card {
+      padding: 2.25rem;
+    }
+
+    .topic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topic-card {
+      padding: 1.75rem;
+    }
+
+    .case-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .revenue-chart {
+      padding: 2rem;
+    }
+
+    .revenue-bar {
+      grid-template-columns: 6rem minmax(0, 1fr) 7.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .page-quote {
+      font-size: 1.5rem;
+    }
+
+    .text-card-grid-small .heading-2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Desktop (lg) */
+  @media (min-width: 1024px) {
+    /* As tall as the screen (it starts behind the header), like the home
+       hero: the deck then stacks it only once it has been scrolled through. */
+    .page-hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100svh;
+    }
+
+    .page-hero-media {
+      justify-content: flex-end;
+    }
+
+    /* Without media the title gets the whole width: a bigger title fills it. */
+    .page-hero-single .heading-1 {
+      font-size: 5.75rem;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .info-table {
+      padding: 0.75rem 2.5rem;
+    }
+
+    .info-table tbody th {
+      width: 30%;
+      font-size: 1.125rem;
+    }
+
+    .info-table td {
+      font-size: 1.0625rem;
+    }
+
+    .info-table-wide tbody th {
+      width: auto;
+    }
+
+    .text-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .text-card {
+      padding: 3rem;
+    }
+
+    /* Intro on the left, form on the right (or the other way round). */
+    .form-layout {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+      gap: 4rem;
+    }
+
+    .form-layout-form-first {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 2.5rem;
+    }
+
+    .page-closing {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: 4rem;
+    }
+
+    /* A long title (case study) stays at the normal page title size. */
+    .page-hero-long .page-hero-single .heading-1 {
+      font-size: 4.5rem;
+    }
+
+    .topic-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .topic-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .text-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .text-card-grid-small .heading-2 {
+      font-size: 2.75rem;
+    }
+
+    .callout-figure {
+      font-size: 4rem;
+    }
+
+    .page-quote {
+      font-size: 1.875rem;
+    }
+
+    .case-feature {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .case-feature-card {
+      min-height: 22rem;
+      padding: 2.5rem;
+    }
+
+    .case-columns {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+      gap: 2rem;
+    }
+
+    .case-columns-even {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-stats {
+      grid-template-columns: none;
+    }
+
+    .case-stat {
+      padding: 2rem;
+    }
+
+    .case-stat-value {
+      font-size: 3rem;
+    }
+  }
+
+  /* Wide desktop (xl) */
+  @media (min-width: 1280px) {
+    .page-hero-single .heading-1 {
+      font-size: 7rem;
+    }
+
+    .page-hero-long .page-hero-single .heading-1 {
+      font-size: 5.25rem;
+    }
+
+    .topic-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .topic-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topic-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

@@ -86,7 +86,11 @@
 
   /* ---------- Footer ---------- */
 
+  /* Above the deck panels: when the last panel is shorter than the screen,
+     the panel stacked behind it would otherwise show over the footer. */
   .site-footer {
+    position: relative;
+    z-index: 1;
     border-top: 1px solid var(--color-inverse-border);
     background-color: var(--color-inverse);
     background-image: var(--texture-grain);

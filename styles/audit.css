@@ -2,7 +2,8 @@
   Free audit panel (accent) and FAQ panel (surface).
 
   - AuditSection:  .audit-layout, .audit-intro, .audit-cta, .audit-note
-  - AuditChecklist / AuditCheck:  .audit-checks, .audit-check (ticks in on scroll)
+  - AuditChecklist / AuditCheck:  .audit-checks, .audit-check (ticks in on scroll),
+    .audit-checks-wide (full width, two columns on desktop)
   - FaqSection / FaqSplit:  .faq-split, .faq-aside (pinned on lg)
 
   Mobile styles first. Bigger screens are at the bottom of the file.
@@ -153,6 +154,17 @@
 
   /* Desktop (lg) */
   @media (min-width: 1024px) {
+    /* Wide board: the checks in two columns. */
+    .audit-checks-wide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4rem;
+    }
+
+    .audit-checks-wide .audit-check:nth-child(2) {
+      border-top: 0;
+    }
+
     .audit-layout {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 2rem;
