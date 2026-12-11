@@ -34,6 +34,7 @@ medbillz/
 │   ├── case-study/page.js    # Multi-specialty group case study "/case-study"
 │   ├── privacy-hipaa/page.js, privacy-policy/page.js   # Privacy pages
 │   ├── thank-you/page.js     # Thank you "/thank-you"
+│   ├── api/forms/[form]/route.js  # Receives a form and sends it to its webhook
 │   └── globals.css           # The only CSS entry file; imports /styles
 │
 ├── components/
@@ -91,7 +92,8 @@ medbillz/
 ├── lib/                      # Plain JavaScript helpers (no UI)
 │   ├── cn.js                 # Joins class names
 │   ├── getChapterTop.js      # Pin offset below the results chapter index
-│   ├── submitForm.js         # Sends a form to NEXT_PUBLIC_FORM_ENDPOINT (not set yet)
+│   ├── submitForm.js         # Sends a form to the site's form route (api/forms)
+│   ├── formWebhooks.js       # Webhook address of each form (from .env)
 │   ├── getOpenSlots.js       # Call times from NEXT_PUBLIC_BOOKING_SLOTS_ENDPOINT (not set yet)
 │   ├── gsap.js               # GSAP + plugins, getHeaderHeight(), registered once
 │   └── whenIdle.js           # Runs slow preparation work when the browser is idle
@@ -147,6 +149,7 @@ medbillz/
 | Look of one home section        | its file in `styles/` (hero, results, services...) |
 | Animation speed or behavior     | `components/animations/` + `styles/animations.css` |
 | Stacking (scale, shade, pins)   | `components/animations/StackDeck.jsx`         |
+| Where a form is sent (webhook)  | `.env` + `lib/formWebhooks.js`               |
 | Page title for Google (SEO)     | `metadata` in `app/layout.js` or the page file |
 
 ## Project rules
