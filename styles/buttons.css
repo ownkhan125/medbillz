@@ -33,7 +33,10 @@
     font-size: 0.875rem;
     line-height: 1.5rem;
     font-weight: 700;
-    white-space: nowrap;
+    /* On small phones a long label wraps inside the button instead of
+       running off the screen. From sm it stays on one line. */
+    max-width: 100%;
+    text-align: center;
     cursor: pointer;
     /* Not "all": opacity and translate are animated by the build on scroll. */
     transition-property: background-color, color, box-shadow, transform, filter;
@@ -176,6 +179,7 @@
   @media (min-width: 640px) {
     .btn {
       font-size: 1rem;
+      white-space: nowrap;
     }
 
     .btn-sm {
