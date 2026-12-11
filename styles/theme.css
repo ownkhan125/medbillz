@@ -18,7 +18,7 @@
     --color-navy-100  ->  bg-navy-100, text-navy-100
     --radius-2xl      ->  rounded-2xl
     --shadow-elegant  ->  shadow-elegant
-    --font-serif      ->  font-serif
+    --font-display    ->  font-display
 
   Tailwind's default colors (red, blue, gray, ...) are turned off on purpose,
   so only the colors in this file can be used.
@@ -29,8 +29,8 @@
 
 /* FONTS – loaded with next/font in app/layout.js */
 @theme inline {
-  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bebas-neue), Impact, "Arial Narrow", sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -153,4 +153,15 @@
 */
 :root {
   --texture-paper: url("/images/texture-paper.png");
+}
+
+/*
+  GRAIN TEXTURE
+  Fine light and dark grain (public/images/texture-grain.png) for navy or
+  dark backgrounds: dark panels, hero, footer, top bar and navy buttons. It
+  sits on top of the color, so it always matches it. Never on glass cards.
+  Use in CSS: background-image: var(--texture-grain);
+*/
+:root {
+  --texture-grain: url("/images/texture-grain.png");
 }

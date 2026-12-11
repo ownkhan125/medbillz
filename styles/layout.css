@@ -46,11 +46,50 @@
     background-color: var(--color-surface);
   }
 
+  .site-logo-light {
+    display: none;
+  }
+
+  /*
+    Clear header over the hero (.site-header-clear, set by <HeaderFrame /> on
+    pages that start with the dark hero; the hero moves up behind it in
+    hero.css). Until the page is scrolled (data-scrolled, set by
+    <HeaderGlass />) the header has no background, the logo is white and the
+    links are light. Then it turns into glass (glass.css).
+    No :has() here: it made the browser restyle the whole page on every change.
+  */
+  html:not([data-scrolled]) .site-header-clear {
+    border-bottom-color: transparent;
+    background-color: transparent;
+  }
+
+  html:not([data-scrolled]) .site-header-clear .site-logo {
+    display: none;
+  }
+
+  html:not([data-scrolled]) .site-header-clear .site-logo-light {
+    display: block;
+  }
+
+  html:not([data-scrolled]) .site-header-clear .nav-link,
+  html:not([data-scrolled]) .site-header-clear .mobile-menu-button {
+    color: var(--color-inverse-foreground);
+  }
+
+  html:not([data-scrolled]) .site-header-clear .nav-link:hover {
+    background-color: color-mix(in srgb, var(--color-white) 10%, transparent);
+  }
+
+  html:not([data-scrolled]) .site-header-clear .mobile-menu-button {
+    border-color: var(--color-inverse-border);
+  }
+
   /* ---------- Footer ---------- */
 
   .site-footer {
     border-top: 1px solid var(--color-inverse-border);
     background-color: var(--color-inverse);
+    background-image: var(--texture-grain);
     color: var(--color-inverse-foreground);
   }
 
@@ -179,12 +218,6 @@
     .footer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .footer-bottom {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
   }
 
   /* Desktop (lg) */
@@ -198,6 +231,12 @@
     .footer-grid {
       grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
       gap: 3rem;
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
     }
   }
 

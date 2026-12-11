@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
+import HeaderFrame from "@/components/layout/HeaderFrame";
 import MobileMenu from "@/components/layout/MobileMenu";
 import NavDropdown from "@/components/layout/NavDropdown";
 import NavMenuLink from "@/components/layout/NavMenuLink";
@@ -9,7 +10,7 @@ import Container from "@/components/ui/Container";
 
 export default function Header() {
   return (
-    <header className="site-header">
+    <HeaderFrame>
       <div className="top-bar">
         <Container className="flex h-full items-center justify-between gap-4">
           <p className="flex items-center gap-3">
@@ -41,7 +42,16 @@ export default function Header() {
             width={952}
             height={392}
             loading="eager"
-            className="h-11 w-auto"
+            className="site-logo h-11 w-auto"
+          />
+          {/* White logo while the header is clear over the dark hero (styles/layout.css). */}
+          <Image
+            src="/images/medbillz-logo-white.png"
+            alt=""
+            width={952}
+            height={392}
+            loading="eager"
+            className="site-logo-light h-11 w-auto"
           />
         </Link>
 
@@ -140,6 +150,6 @@ export default function Header() {
         </Button>
         <MobileMenu />
       </Container>
-    </header>
+    </HeaderFrame>
   );
 }

@@ -83,6 +83,7 @@
     --panel-card: color-mix(in srgb, var(--color-inverse-foreground) 6%, transparent);
     --panel-line: var(--color-inverse-border);
     background-color: var(--color-inverse);
+    background-image: var(--texture-grain);
     color: var(--color-inverse-foreground);
   }
 

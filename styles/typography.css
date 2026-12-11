@@ -12,49 +12,53 @@
   .heading-4,
   .heading-5 {
     color: var(--color-heading);
-    letter-spacing: -0.025em;
+  }
+
+  /* Big headings use the display font (Bebas Neue: capitals, one weight). */
+  .heading-1,
+  .heading-2,
+  .heading-3,
+  .heading-4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
 
   /* Page title */
   .heading-1 {
-    font-size: 2.25rem;
-    line-height: 1.08;
-    font-weight: 900;
+    font-size: 2.875rem;
+    line-height: 1;
   }
 
   /* Section title */
   .heading-2 {
-    font-size: 1.875rem;
-    line-height: 1.1;
-    font-weight: 900;
+    font-size: 2.375rem;
+    line-height: 1;
   }
 
   /* Title inside text pages */
   .heading-3 {
-    font-size: 1.5rem;
-    line-height: 1.2;
-    font-weight: 800;
+    font-size: 1.875rem;
+    line-height: 1.05;
   }
 
   /* Small block title */
   .heading-4 {
-    font-size: 1.25rem;
-    line-height: 1.35;
-    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.1;
   }
 
-  /* Card title, question title */
+  /* Card title, question title: small, so it stays in the text font. */
   .heading-5 {
     font-size: 1rem;
     line-height: 1.5;
-    font-weight: 800;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
-  /* Italic serif words inside a heading: <span className="heading-accent"> */
+  /* Highlighted words at the end of a heading: same font, softer color.
+     <span className="heading-accent"> */
   .heading-accent {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
     color: color-mix(in srgb, var(--color-heading) 80%, transparent);
   }
 
@@ -90,19 +94,19 @@
   /* Tablet (sm) */
   @media (min-width: 640px) {
     .heading-1 {
-      font-size: 3rem;
+      font-size: 3.75rem;
     }
 
     .heading-2 {
-      font-size: 2.25rem;
+      font-size: 2.875rem;
     }
 
     .heading-3 {
-      font-size: 1.875rem;
+      font-size: 2.375rem;
     }
 
     .heading-4 {
-      font-size: 1.5rem;
+      font-size: 1.875rem;
     }
 
     .lead-text {
@@ -117,11 +121,11 @@
   /* Desktop (lg) */
   @media (min-width: 1024px) {
     .heading-1 {
-      font-size: 3.75rem;
+      font-size: 4.75rem;
     }
 
     .heading-2 {
-      font-size: 3rem;
+      font-size: 3.75rem;
     }
   }
 }

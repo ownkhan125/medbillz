@@ -81,10 +81,11 @@
 
   .result-card-title {
     max-width: 16ch;
-    font-size: 1.75rem;
-    line-height: 1.1;
-    font-weight: 900;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: 0.01em;
     color: var(--color-heading);
   }
 
@@ -164,7 +165,7 @@
     }
 
     .result-card-title {
-      font-size: 2.25rem;
+      font-size: 2.875rem;
     }
 
     /* Three numbers side by side, split by thin lines. */
@@ -243,7 +244,7 @@
     }
 
     .result-card-title {
-      font-size: 2.5rem;
+      font-size: 3.125rem;
     }
 
     .result-card-stats .stat {
@@ -258,7 +259,7 @@
   /* Wide desktop (xl) */
   @media (min-width: 1280px) {
     .result-card-title {
-      font-size: 3rem;
+      font-size: 3.75rem;
     }
 
     .result-card-stats .stat-value {

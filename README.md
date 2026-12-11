@@ -27,6 +27,7 @@ medbillz/
 │   │   ├── SmoothScroll.jsx      # Smooth scrolling for the whole page (ScrollSmoother)
 │   │   ├── StackDeck.jsx         # Stacks the home panels like a deck while scrolling
 │   │   ├── ParticleHeading.jsx   # Heading that is built from particles
+│   │   ├── GlitchText.jsx        # Words that glitch once after loading (hero)
 │   │   └── BuildOnScroll.jsx     # Builds a block: borders -> layout -> text
 │   ├── ui/                   # Small reusable building blocks
 │   │   ├── Button.jsx, Container.jsx, Text.jsx
@@ -38,13 +39,15 @@ medbillz/
 │   │   └── StepFlow.jsx, StepItem.jsx   # Split screen with a step line
 │   ├── layout/               # Parts shown on every page
 │   │   ├── Header.jsx, NavDropdown.jsx, NavMenuLink.jsx, MobileMenu.jsx
-│   │   ├── HeaderGlass.jsx       # Glass header after scrolling (home page)
+│   │   ├── HeaderFrame.jsx       # <header>: clear over the dark hero
+│   │   ├── HeaderGlass.jsx       # Clear header over the hero, glass after scrolling
 │   │   └── Footer.jsx
 │   └── sections/             # Page sections, one folder per page
 │       └── home/
 │           ├── HeroSection.jsx, ResultsSection.jsx, ServicesSection.jsx
 │           ├── HowWeWorkSection.jsx, MoreResultsSection.jsx, TeamSection.jsx
 │           ├── AuditSection.jsx, FaqSection.jsx
+│           ├── hero/             # HoneycombGlow (hexagon lines glow softly)
 │           ├── results/          # Chapters, case study timeline, weekly report, analytics
 │           ├── services/         # ServiceMosaic (tiles fly in on scroll)
 │           ├── more-results/     # CaseStudyCard
@@ -55,7 +58,8 @@ medbillz/
 ├── lib/                      # Plain JavaScript helpers (no UI)
 │   ├── cn.js                 # Joins class names
 │   ├── getChapterTop.js      # Pin offset below the results chapter index
-│   └── gsap.js               # GSAP + plugins, getHeaderHeight(), registered once
+│   ├── gsap.js               # GSAP + plugins, getHeaderHeight(), registered once
+│   └── whenIdle.js           # Runs slow preparation work when the browser is idle
 │
 ├── styles/                   # All custom CSS, grouped by topic
 │   ├── theme.css             # Fonts, colors, radius, shadows, paper texture
@@ -65,7 +69,7 @@ medbillz/
 │   ├── layout.css            # Container, header, footer
 │   ├── panels.css            # Panels, the stacking deck, section header
 │   ├── navigation.css        # Top bar, menus, mobile menu
-│   ├── hero.css              # Hero panel, bento mosaic, logo band
+│   ├── hero.css              # Hero panel (mesh + honeycomb), bento mosaic, logo band
 │   ├── results.css           # Chapters, case study timeline, weekly report, analytics
 │   ├── services.css          # Services bento mosaic
 │   ├── process.css           # How we work split screen and step line
@@ -286,22 +290,22 @@ All values are taken from the live website (medbillz.org).
 
 **Fonts** (loaded in `app/layout.js`, connected in `styles/theme.css`):
 
-| Font             | Tailwind     | Used for                             |
-| ---------------- | ------------ | ------------------------------------ |
-| Montserrat       | `font-sans`  | All text (default)                   |
-| Instrument Serif | `font-serif` | Italic highlighted words in headings |
-| System monospace | `font-mono`  | Claim IDs, CPT codes, month labels   |
+| Font             | Tailwind       | Used for                                          |
+| ---------------- | -------------- | ------------------------------------------------- |
+| Space Grotesk    | `font-sans`    | All text (default)                                |
+| Bebas Neue       | `font-display` | Headings (`.heading-1` to `.heading-4`), big titles |
+| System monospace | `font-mono`    | Claim IDs, CPT codes, month labels                |
 
 **Text classes** (`styles/typography.css`):
 
 | Class             | Use                                   | Component                            |
 | ----------------- | ------------------------------------- | ------------------------------------ |
-| `.heading-1`      | Page title (36 / 48 / 60px)           | `<ParticleHeading level={1}>`        |
-| `.heading-2`      | Section title (30 / 36 / 48px)        | `<SectionHeader title=...>`          |
-| `.heading-3`      | Title inside text pages (24 / 30px)   | `<h3 className="heading-3">`         |
-| `.heading-4`      | Small block title (20 / 24px)         | `<h3 className="heading-4">`         |
+| `.heading-1`      | Page title (46 / 60 / 76px)           | `<ParticleHeading level={1}>`        |
+| `.heading-2`      | Section title (38 / 46 / 60px)        | `<SectionHeader title=...>`          |
+| `.heading-3`      | Title inside text pages (30 / 38px)   | `<h3 className="heading-3">`         |
+| `.heading-4`      | Small block title (26 / 30px)         | `<h3 className="heading-4">`         |
 | `.heading-5`      | Card or question title (16px)         | `<h3 className="heading-5">`         |
-| `.heading-accent` | Italic serif words inside a heading   | `<span className="heading-accent">`  |
+| `.heading-accent` | Softer words at the end of a heading  | `<span className="heading-accent">`  |
 | `.eyebrow`        | Small uppercase label above a heading | -                                    |
 | `.lead-text`      | Intro paragraph                       | `<Text size="lg">`                   |
 | `.body-text`      | Normal paragraph                      | `<Text>`                             |
@@ -329,9 +333,23 @@ top highlight. It lifts 2px on hover and presses down on click.
 **Shadows**: Tailwind's `shadow-sm` ... `shadow-2xl`, plus the brand
 `shadow-elegant` (soft navy).
 
-**Background**: solid role colors with a light paper texture
-(`--texture-paper`, a small PNG tile set once on `.site-main`). Gradients
-only on buttons and the soft blobs behind glass; no glows or grid lines. Figures use Montserrat bold with
+**Background**: solid role colors with a texture on top, both small PNG
+tiles in `styles/theme.css`:
+
+- `--texture-paper`: light paper grain, set once on `.site-main` (light panels).
+- `--texture-grain`: fine noise grain on navy or dark backgrounds (dark
+  panels, hero, footer, top bar, navy buttons). Add it with
+  `background-image: var(--texture-grain)`. Never on glass cards.
+
+The hero is the only panel with a pattern: a navy mesh gradient in the theme
+colors (navy and lime) with a honeycomb pattern (`styles/hero.css`). The
+honeycomb lines glow softly in lime, one area after another
+(`<HoneycombGlow />`: only opacity changes, paused off screen). The hero has
+square top corners and starts behind the header: on the home page the header
+is clear (white logo, light links) until the page is scrolled, then it turns
+into glass (`<HeaderGlass />`, styles in `styles/layout.css` and `glass.css`).
+Other gradients only on buttons and the soft blobs behind glass; no glows or
+grid lines. Figures use Space Grotesk bold with
 `font-variant-numeric: tabular-nums`.
 
 **Glass** (`styles/glass.css`): the `.glass` class (white 80%, blur, light
@@ -340,7 +358,10 @@ card (bento cells, logo chips, service cards, case study cards and stats,
 analytics cards, the audit board) and on the header after scrolling. Not on
 the weekly report rows, FAQ, long text or the footer. Cards that move with the
 mouse use `<TiltCard>`; mark the heading with `data-tilt-lift`. Put
-`<GlassBlobs />` first in a panel that has glass cards.
+`<GlassBlobs />` first in a panel that has glass cards (not in the hero:
+its mesh gradient does that job).
+The hero cards are clear 3D glass: no color of their own, they blur the mesh
+behind them (the only cards with `backdrop-filter`, set in `styles/hero.css`).
 
 **Performance** (ScrollSmoother redraws the page on every scroll frame, so
 everything on screen must be cheap to draw; the site must run on slow
@@ -348,14 +369,18 @@ laptops too):
 
 - No `filter: blur()`, `backdrop-filter` or SVG filters on cards or big
   areas. Use a see-through fill, a radial gradient or a PNG instead. Only the
-  header and see-through buttons blur.
+  header, see-through buttons and the few hero cards blur.
+- No `:has()` selectors: the browser then restyles the whole page on
+  every change (text split, pins). Use a class instead (see `HeaderFrame`).
 - No permanent 3D: `transform-style: preserve-3d` or a resting
   `perspective()` on many cards makes the GPU redraw each one every frame.
   `<TiltCard>` is flat until the mouse is on it.
 - Scrubbed animations change as few elements as possible: set a CSS
   variable on the element that uses it, not on a big parent, and only write
   text when it changes.
-- Endless animations (marquee) pause when they are off screen.
+- Endless animations (marquee, hero glow) pause when they are off screen; the
+  hero glow also pauses while the page is scrolled, so the glass cards above
+  it do not redraw on every scroll frame.
 
 ### 9. Clean code
 
@@ -388,8 +413,9 @@ animations in React: accordion, mobile menu).
   While pinned it gets `.is-pinned` (its own GPU layer) by itself, from the
   ScrollTrigger defaults in `lib/gsap.js`; do not give a pin its own
   `onToggle` unless it adds a layer the same way (see `StackDeck`).
-- `<BuildOnScroll>` prepares every part (text split, timeline) while the
-  browser is idle after loading, so scrolling only plays it.
+- `<BuildOnScroll>` and `<ParticleHeading>` prepare their slow parts (text
+  split, timeline, dots) one at a time when the browser is idle, after the
+  hero has loaded (`lib/whenIdle.js`), so reloading and scrolling only play them.
 - Each card builds on its own when it scrolls into view.
 - Scroll first: content is shown by scrolling, not by clicks (no tabs, no
   sliders).

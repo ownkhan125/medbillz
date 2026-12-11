@@ -49,10 +49,11 @@
   }
 
   .team-person-name {
-    font-size: 1.75rem;
-    line-height: 1.05;
-    font-weight: 900;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: 0.01em;
     color: var(--color-heading);
   }
 
@@ -98,7 +99,7 @@
     }
 
     .team-person-name {
-      font-size: 2.25rem;
+      font-size: 2.875rem;
     }
   }
 
@@ -125,7 +126,7 @@
     }
 
     .team-person-name {
-      font-size: 2.75rem;
+      font-size: 3.5rem;
     }
   }
 
@@ -140,7 +141,7 @@
   /* Wide desktop (xl) */
   @media (min-width: 1280px) {
     .team-person-name {
-      font-size: 3.5rem;
+      font-size: 4.375rem;
     }
   }
 

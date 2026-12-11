@@ -1,23 +1,25 @@
-import Link from "next/link";
 import { ArrowUpRight, ChartColumn, Check, FileText, HandCoins, RefreshCw } from "lucide-react";
 import BuildOnScroll from "@/components/animations/BuildOnScroll";
+import GlitchText from "@/components/animations/GlitchText";
 import ParticleHeading from "@/components/animations/ParticleHeading";
 import BentoTile from "@/components/ui/BentoTile";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import LogoChip from "@/components/ui/LogoChip";
 import Marquee from "@/components/ui/Marquee";
-import GlassBlobs from "@/components/ui/GlassBlobs";
 import Panel from "@/components/ui/Panel";
 import Text from "@/components/ui/Text";
+import TiltCard from "@/components/ui/TiltCard";
+import HoneycombGlow from "@/components/sections/home/hero/HoneycombGlow";
 
 // The first panel of the deck: copy, a bento mosaic of the services and the
-// band of software logos. The mosaic cells fly in from different sides
-// (start positions in styles/hero.css).
+// band of software logos, on a navy mesh gradient with a honeycomb pattern.
+// Every mosaic cell is a clear 3D glass card that tilts toward the mouse.
+// The cells fly in from different sides (start positions in styles/hero.css).
 export default function HeroSection() {
   return (
-    <Panel id="hero" tone="light" className="hero-panel">
-      <GlassBlobs />
+    <Panel id="hero" tone="dark" className="hero-panel">
+      <HoneycombGlow />
       <Container>
         <BuildOnScroll play="load">
           <div className="hero-grid">
@@ -28,7 +30,7 @@ export default function HeroSection() {
 
               <ParticleHeading level={1} play="load">
                 Medical billing services that show you{" "}
-                <span className="heading-accent">where every dollar went.</span>
+                <GlitchText className="heading-accent">where every dollar went.</GlitchText>
               </ParticleHeading>
 
               <Text size="lg" className="hero-lead" data-build="text">
@@ -54,41 +56,41 @@ export default function HeroSection() {
             </div>
 
             <div className="hero-bento">
-              <Link href="/services" className="bento-cell hero-suite" data-build="frame">
+              <TiltCard as="link" href="/services" className="bento-cell hero-suite" data-build="frame">
                 <span className="eyebrow hero-suite-eyebrow" data-build="text">
                   Medbillz suite
                 </span>
-                <span className="hero-suite-title" data-build="text">
+                <span className="hero-suite-title" data-build="text" data-tilt-lift>
                   All 8 Services
                 </span>
                 <span className="hero-suite-arrow" data-build="pop">
                   <ArrowUpRight aria-hidden="true" />
                 </span>
-              </Link>
+              </TiltCard>
 
-              <div className="bento-cell hero-stat hero-practices" data-build="frame">
+              <TiltCard className="bento-cell hero-stat hero-practices" data-build="frame">
                 <span className="hero-stat-label" data-build="text">
                   Independent practices
                 </span>
-                <span className="hero-stat-figure">
+                <span className="hero-stat-figure" data-tilt-lift>
                   <span className="hero-stat-value" data-build="pop">
                     18+
                   </span>{" "}
                   <span className="hero-stat-unit">specialties</span>
                 </span>
-              </div>
+              </TiltCard>
 
-              <div className="bento-cell hero-stat hero-states" data-build="frame">
+              <TiltCard className="bento-cell hero-stat hero-states" data-build="frame">
                 <span className="hero-stat-label" data-build="text">
                   All
                 </span>
-                <span className="hero-stat-figure">
+                <span className="hero-stat-figure" data-tilt-lift>
                   <span className="hero-stat-value" data-build="pop">
                     50
                   </span>{" "}
                   <span className="hero-stat-unit">states</span>
                 </span>
-              </div>
+              </TiltCard>
 
               <BentoTile
                 icon={ChartColumn}

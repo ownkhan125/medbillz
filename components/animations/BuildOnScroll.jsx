@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { whenIdle } from "@/lib/whenIdle";
 
 /*
   Builds a block in steps when it comes on screen:
@@ -22,8 +23,9 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from "@/lib/gsap";
   play="load":   everything plays once, in order, after the page loads (hero).
 
   Speed: splitting text into lines measures the page, which is slow. So every
-  part is prepared (text split, animation made) ahead of time, while the
-  browser is idle after the page loads. Scrolling then only plays it.
+  part is prepared (text split, animation made) ahead of time, one at a time
+  while the browser is idle after the hero has loaded (lib/whenIdle.js).
+  Scrolling then only plays it.
 
   Usage:
     <BuildOnScroll className="grid gap-6">
@@ -63,7 +65,7 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
         const splits = [];
         const timelines = new Map();
         const played = new Set();
-        let idleId;
+        const idleTasks = [];
 
         // A "part" builds on its own: a card with everything inside it,
         // or a marked element that is not inside a card.
@@ -130,18 +132,6 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
           preparePart(part).delay(delay).restart(true);
         }
 
-        // Prepares the parts while the browser has nothing else to do: as many
-        // as fit in the idle time, or one at a time where there is no idle API.
-        function prepareWhenIdle(queue) {
-          if (!queue.length) return;
-          const whenIdle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 50));
-          idleId = whenIdle((deadline) => {
-            do preparePart(queue.shift());
-            while (queue.length && deadline?.timeRemaining() > 4);
-            prepareWhenIdle(queue);
-          });
-        }
-
         // Text is split after the fonts load, so the lines match the real wrap.
         const startBuild = context.add("startBuild", () => {
           if (!root.isConnected) return;
@@ -172,13 +162,13 @@ export default function BuildOnScroll({ play = "scroll", as: Tag = "div", classN
               },
             });
           });
-          prepareWhenIdle([...parts]);
+          parts.forEach((part) => idleTasks.push(whenIdle(() => preparePart(part))));
         });
 
         document.fonts.ready.then(startBuild);
 
         return () => {
-          (window.cancelIdleCallback ?? clearTimeout)(idleId);
+          idleTasks.forEach((cancel) => cancel());
           splits.forEach((split) => split.revert());
         };
       });

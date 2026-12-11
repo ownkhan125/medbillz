@@ -627,6 +627,11 @@
 
   /* Tablet (md) */
   @media (min-width: 768px) {
+    /* The analytics cards sit two in a row here, so the legend goes under the chart. */
+    .analytics-waffle {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .weekly-head {
       display: grid;
       grid-template-columns: 8.5rem minmax(0, 1fr) 9rem;
@@ -677,6 +682,10 @@
 
   /* Desktop (lg) */
   @media (min-width: 1024px) {
+    .analytics-waffle {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+
     .results-chapters {
       gap: 3.5rem;
     }

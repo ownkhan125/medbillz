@@ -31,7 +31,7 @@ export default function AuditSection() {
           </BuildOnScroll>
         </div>
 
-        <AuditChecklist>
+        <AuditChecklist className="audit-board">
           <AuditCheck title="Member ID verification">Claims rejected for wrong or outdated insurance IDs</AuditCheck>
           <AuditCheck title="Coding & modifier checks">Missing modifiers, invalid diagnosis codes, wrong CPTs</AuditCheck>
           <AuditCheck title="Taxonomy registry">Providers not registered correctly with payers</AuditCheck>

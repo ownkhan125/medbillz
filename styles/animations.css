@@ -31,6 +31,23 @@
     pointer-events: none;
   }
 
+  /* ---------- Glitch text ---------- */
+
+  /* <GlitchText /> sets --glitch-x and --glitch-y (inline) for half a second:
+     the words shift and split into a white and a blue copy. Then the inline
+     style is removed again, so at rest there is no shadow. */
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-text[style] {
+    left: var(--glitch-x, 0px);
+    top: var(--glitch-y, 0px);
+    text-shadow:
+      calc(var(--glitch-x, 0px) * -1.5) 0 color-mix(in srgb, var(--color-white) 70%, transparent),
+      calc(var(--glitch-x, 0px) * 1.5) var(--glitch-y, 0px) color-mix(in srgb, var(--color-navy-300) 80%, transparent);
+  }
+
   /* ---------- Build steps ---------- */
 
   /* The lime line of a "frame" (::after) is placed on the card. */

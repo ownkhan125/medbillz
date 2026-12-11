@@ -5,6 +5,13 @@
   - <BentoTile />     .bento-cell (one linked cell of the mosaic)
   - <LogoChip />      .logo-card (one software logo)
 
+  Background: a navy mesh gradient in the theme colors with grain on top, and
+  a honeycomb pattern (::before) that is strongest behind the mosaic. All of
+  it is static, so it is drawn once and costs nothing while scrolling.
+
+  The mosaic cells are clear 3D glass (<TiltCard>): no color of their own,
+  the mesh behind them shows through blurred.
+
   The mosaic is placed with grid areas: 2 columns on phones, 6 columns from
   sm. The cells fly in from different sides when the page loads; their start
   positions are at the bottom, inside the reduced-motion query.
@@ -15,7 +22,113 @@
   /* ---------- Panel ---------- */
 
   .hero-panel {
-    padding-top: 2.5rem;
+    --hero-honeycomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");
+    /* The hero starts behind the clear header (styles/layout.css). */
+    margin-top: calc(var(--header-height) * -1);
+    padding-top: calc(var(--header-height) + 2.5rem);
+    background-color: var(--color-navy-950);
+    background-image:
+      var(--texture-grain),
+      radial-gradient(60% 70% at 8% 0%, color-mix(in srgb, var(--color-navy-600) 75%, transparent), transparent 70%),
+      radial-gradient(45% 55% at 85% 22%, color-mix(in srgb, var(--color-lime-400) 24%, transparent), transparent 70%),
+      radial-gradient(55% 60% at 70% 88%, color-mix(in srgb, var(--color-navy-500) 55%, transparent), transparent 70%),
+      radial-gradient(50% 60% at 18% 100%, color-mix(in srgb, var(--color-navy-800) 90%, transparent), transparent 70%);
+  }
+
+  /* Honeycomb, fading out away from the mosaic. Behind the content (z-index -1).
+     The SVG is only the shape (a mask); the color comes from the theme. */
+  .hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--color-white) 7%, transparent);
+    mask-image:
+      var(--hero-honeycomb),
+      radial-gradient(70% 85% at 75% 35%, var(--color-black), transparent 75%);
+    mask-size:
+      56px 98px,
+      100% 100%;
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+
+  /* The hero is the first panel and starts behind the header: square top
+     corners, so no page background shows at the top. */
+  .panel.hero-panel {
+    border-radius: 0;
+  }
+
+  /* The end of the hero title in the theme green (it glitches once: <GlitchText />). */
+  .hero-panel .heading-accent {
+    color: var(--color-accent);
+  }
+
+  /*
+    <HoneycombGlow />: two copies of the honeycomb with bright lime lines, each
+    shown only in one area (--glow-area, a fixed mask on the inner span).
+    Only their opacity changes, one after the other, so the glow seems to
+    wander. The lines are drawn once; fading opacity is free for the GPU.
+  */
+  .hero-honeycomb-glow,
+  .hero-honeycomb-glow span {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-honeycomb-glow {
+    z-index: -1;
+  }
+
+  .hero-honeycomb-glow > span {
+    opacity: 0;
+  }
+
+  .hero-honeycomb-glow span span {
+    --glow-area: radial-gradient(28% 40% at 82% 22%, var(--color-black), transparent);
+    background-color: color-mix(in srgb, var(--color-lime-300) 35%, transparent);
+    mask-image: var(--hero-honeycomb), var(--glow-area);
+    mask-size:
+      56px 98px,
+      100% 100%;
+    mask-composite: intersect;
+  }
+
+  .hero-honeycomb-glow > span:last-child span {
+    --glow-area: radial-gradient(30% 40% at 62% 70%, var(--color-black), transparent);
+  }
+
+  @keyframes honeycomb-glow {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Clear 3D glass: no color of its own, bright edges, a deep soft shadow. */
+  .panel.hero-panel {
+    --glass-fill: color-mix(in srgb, var(--color-white) 5%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 14%, transparent);
+    --glass-edge-top: color-mix(in srgb, var(--color-white) 50%, transparent);
+    --glass-edge-side: color-mix(in srgb, var(--color-white) 20%, transparent);
+    --glass-edge-bottom: color-mix(in srgb, var(--color-white) 8%, transparent);
+    --glass-highlight:
+      inset 0 1px 0 color-mix(in srgb, var(--color-white) 40%, transparent),
+      inset 0 0 32px color-mix(in srgb, var(--color-white) 5%, transparent);
+    --glass-shadow:
+      0 30px 60px -28px color-mix(in srgb, var(--color-navy-950) 85%, transparent),
+      0 10px 24px -12px color-mix(in srgb, var(--color-navy-950) 60%, transparent);
+  }
+
+  /* Only the few hero cards blur the mesh behind them. */
+  .hero-panel .tilt-card-glass {
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
   }
 
   .hero-grid {
@@ -84,25 +197,8 @@
     grid-area: states;
   }
 
-  /* Lime cell: a colour block, so the tall cell reads as a feature. */
   .hero-analytics {
     grid-area: analytics;
-  }
-
-  /* Lime glass with a soft theme gradient, nearly solid for the navy text. */
-  .bento-cell.hero-analytics {
-    --glass-fill: color-mix(in srgb, var(--color-accent) 92%, transparent);
-    --glass-sheen: color-mix(in srgb, var(--color-lime-300) 70%, transparent);
-  }
-
-  .hero-analytics .bento-cell-icon {
-    background-color: var(--color-surface);
-  }
-
-  .hero-analytics .bento-cell-title,
-  .hero-analytics .bento-cell-text,
-  .hero-analytics .bento-cell-arrow {
-    color: var(--color-accent-foreground);
   }
 
   .hero-cycle {
@@ -147,6 +243,13 @@
     color: var(--color-primary);
   }
 
+  /* On the hero mesh the icon box is glass too. */
+  .hero-panel .bento-cell-icon {
+    background-color: color-mix(in srgb, var(--color-white) 10%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 30%, transparent);
+    color: var(--color-accent);
+  }
+
   .bento-cell-icon svg {
     width: 1.125rem;
     height: 1.125rem;
@@ -184,21 +287,14 @@
     color: var(--color-muted);
   }
 
-  /* Big navy cell: "All 8 Services". */
+  /* Big cell: "All 8 Services". */
   .hero-suite {
     grid-area: suite;
     justify-content: space-between;
     gap: 2.5rem;
     min-height: 11rem;
     padding: 1.5rem;
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
     color: var(--color-primary-foreground);
-  }
-
-  a.hero-suite:hover {
-    border-color: var(--color-primary-hover);
-    background-color: var(--color-primary-hover);
   }
 
   .hero-suite-eyebrow {
@@ -208,10 +304,11 @@
   .hero-suite-title {
     display: block;
     max-width: 8ch;
-    font-size: 2.25rem;
-    font-weight: 900;
+    font-family: var(--font-display);
+    font-size: 2.875rem;
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.01em;
     color: var(--color-primary-foreground);
   }
 
@@ -301,13 +398,42 @@
     border-radius: var(--radius-2xl);
   }
 
+  /* The logos are dark, so their chips stay white frosted glass on the hero. */
+  .hero-panel .logo-card {
+    --glass-fill: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    --glass-sheen: color-mix(in srgb, var(--color-white) 70%, transparent);
+  }
+
   .logo-card-image {
     width: auto;
     height: 2.25rem;
   }
 
   /* Motion allowed: each mosaic cell starts off to its own side. */
+  /* Browsers without backdrop-filter: a darker clear fill keeps the text readable. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .panel.hero-panel {
+      --glass-fill: color-mix(in srgb, var(--color-navy-800) 75%, transparent);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    .hero-honeycomb-glow > span {
+      animation: honeycomb-glow 9s ease-in-out infinite;
+    }
+
+    .hero-honeycomb-glow > span:last-child {
+      animation-delay: -4.5s;
+    }
+
+    /* Paused off screen, and while the page is scrolled (data-scrolled, set by
+       <HeaderGlass />): the glass cards above blur it, so a moving glow made
+       them redraw on every scroll frame. The pulse is slow, so a pause does not show. */
+    .hero-honeycomb-glow.is-offscreen > span,
+    html[data-scrolled] .hero-honeycomb-glow > span {
+      animation-play-state: paused;
+    }
+
     .hero-bento .hero-suite {
       translate: -3rem 0;
     }
@@ -355,7 +481,7 @@
     }
 
     .hero-suite-title {
-      font-size: 3rem;
+      font-size: 3.75rem;
     }
 
     .hero-suite-arrow {
@@ -373,8 +499,14 @@
 
   /* Desktop (lg) */
   @media (min-width: 1024px) {
+    /* The deck scales the hero while the next panel covers it. As its own GPU
+       layer from the start it is drawn once, not again when stacking begins. */
+    .panel.hero-panel {
+      will-change: transform;
+    }
+
     .hero-panel {
-      padding-top: 3.5rem;
+      padding-top: calc(var(--header-height) + 3.5rem);
     }
 
     .hero-grid {
@@ -406,7 +538,7 @@
     }
 
     .hero-suite-title {
-      font-size: 3.75rem;
+      font-size: 4.75rem;
     }
   }
 }

@@ -13,6 +13,7 @@
     display: none;
     height: 2.5rem;
     background-color: var(--color-inverse);
+    background-image: var(--texture-grain);
     font-size: 0.75rem;
     color: var(--color-inverse-muted);
   }

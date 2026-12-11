@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { cn } from "@/lib/cn";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { whenIdle } from "@/lib/whenIdle";
 
 /*
   A heading that is built from particles.
@@ -136,16 +137,27 @@ export default function ParticleHeading({ level = 2, play = "scroll", className,
           render();
         }
 
+        // Making the dots reads the page and is slow, so a scroll heading makes
+        // them when the browser is idle (lib/whenIdle.js), or when it scrolls in
+        // before that. Only the hero title makes them right away.
+        function buildOnce() {
+          if (particles.length || !heading.isConnected) return;
+          build();
+        }
+        let cancelIdleBuild = () => {};
+
         // Fonts change the size of the words, so wait for them first.
         // Named, so GSAP cleans up the animations made after the fonts load.
         const start = context.add("start", () => {
           if (!heading.isConnected) return;
-          build();
 
           if (play === "load") {
+            build();
             gsap.to(state, { progress: 1, duration: 0.8, ease: "power2.out", onUpdate: render });
             return;
           }
+
+          cancelIdleBuild = whenIdle(buildOnce);
 
           // The scroll position drives the build, but it only moves forward.
           const scroll = { progress: 0 };
@@ -155,6 +167,7 @@ export default function ParticleHeading({ level = 2, play = "scroll", className,
             scrollTrigger: { trigger: heading, start: "top bottom", end: "top 60%", scrub: true },
             onUpdate: () => {
               if (scroll.progress <= state.progress) return;
+              buildOnce();
               state.progress = scroll.progress;
               render();
             },
@@ -175,6 +188,7 @@ export default function ParticleHeading({ level = 2, play = "scroll", className,
         observer.observe(heading);
 
         return () => {
+          cancelIdleBuild();
           observer.disconnect();
           clearTimeout(timer);
           text.style.opacity = "";

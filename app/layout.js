@@ -1,21 +1,20 @@
-import { Instrument_Serif, Montserrat } from "next/font/google";
+import { Bebas_Neue, Space_Grotesk } from "next/font/google";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 // Main font for all text. Connected to Tailwind in styles/theme.css.
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
 });
 
-// Italic serif for highlighted words in headings (.heading-accent).
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Display font for headings (.heading-1 to .heading-4 and big titles).
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas-neue",
   subsets: ["latin"],
   weight: "400",
-  style: "italic",
 });
 
 export const metadata = {
@@ -28,7 +27,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${bebasNeue.variable} h-full antialiased`}
     >
       <body>
         {/* The header is fixed, so it stays outside the smooth-scrolling content. */}
