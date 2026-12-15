@@ -22,6 +22,10 @@ export const metadata = {
   title: "Medbillz | Medical Billing Services",
   description:
     "Medbillz follows up and recovers for independent practices in every specialty, with a weekly report on every denied claim.",
+  icons: {
+    icon: { url: "/images/favicon.png", type: "image/png" },
+    apple: "/images/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {

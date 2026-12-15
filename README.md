@@ -123,7 +123,7 @@ medbillz/
 │   └── animations.css        # Particle heading, build steps, marquee
 │
 ├── public/
-│   └── images/               # Logos, software/ logos, team/ photos, about/, weekly-reporting/
+│   └── images/               # Logos, favicon, software/ logos, team/ photos, about/, weekly-reporting/
 │
 └── .claude/skills/           # AI assistant skills (Playwright browser testing)
 ```
@@ -158,6 +158,7 @@ medbillz/
 | Form submit limits              | `.env` (see "Settings" below)                 |
 | Booking calendar (popup)        | `BOOKING_WIDGET` in `components/ui/BookingDialog.jsx` |
 | Page title for Google (SEO)     | `metadata` in `app/layout.js` or the page file |
+| Favicon (browser tab icon)      | `public/images/favicon.png`, `apple-touch-icon.png` (linked in `app/layout.js`) |
 
 ## Project rules
 
