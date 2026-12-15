@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import NavLink from "@/components/layout/NavLink";
 import { cn } from "@/lib/cn";
 
 /*
@@ -33,10 +33,10 @@ export default function NavDropdown({ label, href, eyebrow, footer, children }) 
       onPointerLeave={() => setClosed(false)}
       onFocus={(event) => event.target.matches(":focus-visible") && setClosed(false)}
     >
-      <Link href={href} className="nav-link">
+      <NavLink href={href} section className="nav-link">
         {label}
         <ChevronDown className="nav-dropdown-icon" aria-hidden="true" />
-      </Link>
+      </NavLink>
 
       <div className="nav-menu">
         <p className="eyebrow nav-menu-eyebrow">{eyebrow}</p>

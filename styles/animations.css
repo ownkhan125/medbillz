@@ -83,7 +83,8 @@
   }
 
   .marquee:hover .marquee-track,
-  .marquee.is-offscreen .marquee-track {
+  .marquee.is-offscreen .marquee-track,
+  .marquee.is-scrolling .marquee-track {
     animation-play-state: paused;
   }
 

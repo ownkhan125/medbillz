@@ -430,7 +430,8 @@ laptops too):
   text when it changes.
 - Endless animations (marquee, hero glow) pause when they are off screen; the
   hero glow also pauses while the page is scrolled, so the glass cards above
-  it do not redraw on every scroll frame.
+  it do not redraw on every scroll frame, and the marquee pauses while the page
+  is scrolling (its fade mask made every logo redraw on each scroll frame).
 
 ### 9. Clean code
 

@@ -80,6 +80,11 @@
     background-color: color-mix(in srgb, var(--color-white) 10%, transparent);
   }
 
+  html:not([data-scrolled]) .site-header-clear .nav-link.is-active {
+    background-color: color-mix(in srgb, var(--color-white) 12%, transparent);
+    color: var(--color-accent);
+  }
+
   html:not([data-scrolled]) .site-header-clear .mobile-menu-button {
     border-color: var(--color-inverse-border);
   }

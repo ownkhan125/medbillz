@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
+import NavLink from "@/components/layout/NavLink";
 import Button from "@/components/ui/Button";
 import { ScrollSmoother } from "@/lib/gsap";
 
@@ -75,33 +75,33 @@ export default function MobileMenu() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
-            <Link href="/" className="mobile-menu-link" onClick={close}>
+            <NavLink href="/" className="mobile-menu-link" onClick={close}>
               Home
-            </Link>
-            <Link href="/services" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/services" section className="mobile-menu-link" onClick={close}>
               Services Suite
-            </Link>
-            <Link href="/specialties" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/specialties" className="mobile-menu-link" onClick={close}>
               Specialties (18+)
-            </Link>
-            <Link href="/how-we-work" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/how-we-work" className="mobile-menu-link" onClick={close}>
               How We Work
-            </Link>
-            <Link href="/weekly-reporting" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/weekly-reporting" className="mobile-menu-link" onClick={close}>
               Weekly Reporting
-            </Link>
-            <Link href="/resources" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/resources" className="mobile-menu-link" onClick={close}>
               Case Studies
-            </Link>
-            <Link href="/about" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/about" className="mobile-menu-link" onClick={close}>
               About Us
-            </Link>
-            <Link href="/faq" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/faq" className="mobile-menu-link" onClick={close}>
               FAQ
-            </Link>
-            <Link href="/contact" className="mobile-menu-link" onClick={close}>
+            </NavLink>
+            <NavLink href="/contact" className="mobile-menu-link" onClick={close}>
               Contact
-            </Link>
+            </NavLink>
 
             {/* From sm up the same button is already in the header bar. */}
             <Button href="/free-billing-audit" variant="accent" className="mt-4 w-full sm:hidden" onClick={close}>

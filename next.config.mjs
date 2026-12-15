@@ -42,6 +42,10 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // `npm run dev` only: lets a phone on the same Wi-Fi open the dev server by
+  // the computer's IP (http://192.168.x.x:3000). Without it Next.js blocks the
+  // dev connection, the page never starts its JavaScript and animated text stays hidden.
+  allowedDevOrigins: ["192.168.*.*"],
   turbopack: {
     rules: {
       "*.css": {

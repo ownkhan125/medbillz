@@ -4,6 +4,7 @@ import { Mail, Phone } from "lucide-react";
 import HeaderFrame from "@/components/layout/HeaderFrame";
 import MobileMenu from "@/components/layout/MobileMenu";
 import NavDropdown from "@/components/layout/NavDropdown";
+import NavLink from "@/components/layout/NavLink";
 import NavMenuLink from "@/components/layout/NavMenuLink";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -61,9 +62,9 @@ export default function Header() {
             href="/services"
             eyebrow="Full revenue cycle suite"
             footer={
-              <Link href="/services" className="nav-menu-footer">
+              <NavLink href="/services" className="nav-menu-footer">
                 All Services
-              </Link>
+              </NavLink>
             }
           >
             <NavMenuLink href="/services/billing-analytics" title="Billing Analytics" note="Denial causes & code pay" />
@@ -90,27 +91,27 @@ export default function Header() {
               note="Intake, scheduling, calls"
             />
           </NavDropdown>
-          <Link href="/specialties" className="nav-link">
+          <NavLink href="/specialties" className="nav-link">
             Specialties
-          </Link>
-          <Link href="/how-we-work" className="nav-link">
+          </NavLink>
+          <NavLink href="/how-we-work" className="nav-link">
             How We Work
-          </Link>
-          <Link href="/weekly-reporting" className="nav-link">
+          </NavLink>
+          <NavLink href="/weekly-reporting" className="nav-link">
             Weekly Reporting
-          </Link>
-          <Link href="/resources" className="nav-link">
+          </NavLink>
+          <NavLink href="/resources" className="nav-link">
             Case Studies
-          </Link>
-          <Link href="/about" className="nav-link">
+          </NavLink>
+          <NavLink href="/about" className="nav-link">
             About Us
-          </Link>
-          <Link href="/faq" className="nav-link">
+          </NavLink>
+          <NavLink href="/faq" className="nav-link">
             FAQ
-          </Link>
-          <Link href="/contact" className="nav-link">
+          </NavLink>
+          <NavLink href="/contact" className="nav-link">
             Contact
-          </Link>
+          </NavLink>
         </nav>
 
         <Button href="/free-billing-audit" variant="accent" size="sm" className="ml-auto hidden sm:inline-flex xl:ml-0">
