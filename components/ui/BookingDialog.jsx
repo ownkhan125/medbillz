@@ -1,33 +1,48 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { X } from "lucide-react";
-import { toast } from "sonner";
-import BookingCalendar from "@/components/ui/BookingCalendar";
-import Button from "@/components/ui/Button";
-import FormField from "@/components/ui/FormField";
-import FormSuccess from "@/components/ui/FormSuccess";
-import Toasts from "@/components/layout/Toasts";
 import { cn } from "@/lib/cn";
-import { getOpenSlots } from "@/lib/getOpenSlots";
 import { ScrollSmoother } from "@/lib/gsap";
-import { submitForm } from "@/lib/submitForm";
 
 /*
-  Popup to book a 15-minute call: pick a day and an open time, then fill in
-  your details. A native <dialog> (top layer), so the smooth scroller's
-  transforms do not move it; the page stops scrolling while it is open.
-  Open times come from lib/getOpenSlots.js, the booking is sent with
-  lib/submitForm.js. Opened by <BookingButton />. Styles are in styles/forms.css.
+  Popup to book a 15-minute call: the GoHighLevel booking calendar (embed),
+  which does the booking itself. A native <dialog> (top layer), so the smooth
+  scroller's transforms do not move it; the page stops scrolling while it is
+  open. Opened by <BookingButton />. Styles are in styles/forms.css.
 
-  Its messages show in its own <Toasts id="booking">: the page's toasts
-  would sit behind the open popup.
+  The calendar only loads when the popup opens. It always gets its full
+  height, so only the popup scrolls (on every screen size).
+
+  GoHighLevel's form_embed.js sizes calendars, but it looks for them only
+  once, when it loads: a calendar opened later (after moving to another
+  page, or a second time) was cut off and could not scroll. So the script is
+  loaded once, before the calendar is shown, and the popup sizes each new
+  calendar itself with the script's resizer (window.iFrameResize), using
+  the same settings as the script. If the script cannot load (blocked) or
+  no longer has that resizer, the calendar still shows, at a fixed height
+  with its own scrollbar. If the calendar itself has not loaded after
+  LOAD_TIMEOUT (blocked, for example on some VPNs), the popup offers to open
+  it in a new tab or to call instead.
+
+  To show another calendar, change BOOKING_WIDGET (the src of the embed code
+  from GoHighLevel).
 
   Usage:
     <BookingDialog open={open} onClose={() => setOpen(false)} />
 */
-const TOASTER = "booking";
-const notify = { toasterId: TOASTER };
+const BOOKING_WIDGET = "https://api.leadconnectorhq.com/widget/booking/oqHsT0kOayeuSeI3vwQN";
+const EMBED_SCRIPT = "https://link.msgsndr.com/js/form_embed.js";
+const LOAD_TIMEOUT = 15_000;
+const RESIZER_SETTINGS = {
+  log: false,
+  checkOrigin: false,
+  heightCalculationMethod: "offset",
+  autoResize: true,
+  sizeWidth: false,
+  sizeHeight: true,
+};
 
 export default function BookingDialog({ open, onClose }) {
   const dialogRef = useRef(null);
@@ -55,63 +70,32 @@ export default function BookingDialog({ open, onClose }) {
       // A click on the dark backdrop (outside the panel) closes it.
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
-      {open && <BookingSteps onDone={onClose} />}
-      {open && <Toasts id={TOASTER} />}
+      {open && <BookingPanel onClose={onClose} />}
     </dialog>
   );
 }
 
-function BookingSteps({ onDone }) {
-  const [date, setDate] = useState(null);
-  const [slots, setSlots] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [time, setTime] = useState(null);
-  const [sending, setSending] = useState(false);
-  const [booked, setBooked] = useState(null);
-  const latestDate = useRef(null);
+function BookingPanel({ onClose }) {
+  const frameRef = useRef(null);
+  // "loading", then "ready" (script loaded) or "failed" (script blocked).
+  const [script, setScript] = useState("loading");
+  const [sized, setSized] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  const autoHeight = script === "ready" && typeof window.iFrameResize === "function";
 
-  function pickDate(key) {
-    latestDate.current = key;
-    setDate(key);
-    setTime(null);
-    setLoading(true);
-    getOpenSlots(key)
-      .then((open) => latestDate.current === key && setSlots(open))
-      .catch(() => {
-        setSlots([]);
-        toast.error("Couldn’t load calendar availability.", notify);
-      })
-      .finally(() => latestDate.current === key && setLoading(false));
-  }
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!autoHeight || !frame) return;
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    window.iFrameResize({ ...RESIZER_SETTINGS, resizedCallback: () => setSized(true) }, frame);
+    return () => frame.iFrameResizer?.removeListeners();
+  }, [autoHeight]);
 
-    if (!time) {
-      toast.error("Please pick a time slot first.", notify);
-      return;
-    }
-    if (!data.name || !data.email || !data.phone) {
-      toast.error("Please fill in your name, email and phone.", notify);
-      return;
-    }
-
-    const note = data.practice
-      ? `Practice: ${data.practice}. Booked from medbillz.org — talk to a specialist.`
-      : "Booked from medbillz.org — talk to a specialist.";
-
-    setSending(true);
-    try {
-      await submitForm("booking", { ...data, date, time, note });
-      toast.success("Call booked! Check your email for a confirmation.", notify);
-      setBooked(data);
-    } catch {
-      toast.error("Booking failed. Please try again or call us.", notify);
-    } finally {
-      setSending(false);
-    }
-  }
+  useEffect(() => {
+    if (sized) return;
+    const timer = setTimeout(() => setTimedOut(true), LOAD_TIMEOUT);
+    return () => clearTimeout(timer);
+  }, [sized]);
 
   return (
     <div className="booking-panel">
@@ -119,59 +103,36 @@ function BookingSteps({ onDone }) {
         <h2 id="booking-title" className="heading-4">
           Book a call with a specialist
         </h2>
-        <button type="button" className="booking-close" aria-label="Close" onClick={onDone}>
+        <button type="button" className="booking-close" aria-label="Close" onClick={onClose}>
           <X aria-hidden="true" />
         </button>
       </div>
-
-      {booked ? (
-        <FormSuccess
-          title="You’re booked!"
-          text={`Thanks, ${booked.name}. A confirmation with the calendar invite is on its way to ${booked.email}. A MedBillz specialist will join you at the scheduled time.`}
-        >
-          <Button onClick={onDone}>Done</Button>
-        </FormSuccess>
-      ) : (
-        <div className="booking-body">
-          <div className="booking-when">
-            <BookingCalendar value={date} onChange={pickDate} />
-            {date && (
-              <div className="booking-slots" aria-live="polite">
-                {loading && <p className="small-text">Loading availability...</p>}
-                {!loading && slots.length === 0 && (
-                  <p className="small-text">No open slots this day. Try another date.</p>
-                )}
-                {!loading &&
-                  slots.map((slot) => (
-                    <button
-                      key={slot}
-                      type="button"
-                      className={cn("booking-slot", slot === time && "is-selected")}
-                      aria-pressed={slot === time}
-                      onClick={() => setTime(slot)}
-                    >
-                      {slot}
-                    </button>
-                  ))}
-              </div>
-            )}
+      <div className={cn("booking-frame-box", !sized && "is-loading")}>
+        {!sized && !timedOut && <p className="small-text booking-frame-loading">Loading calendar...</p>}
+        {!sized && timedOut && (
+          <div className="booking-frame-failed">
+            <p className="small-text">The calendar didn’t load.</p>
+            <a href={BOOKING_WIDGET} target="_blank" rel="noopener noreferrer" className="text-link">
+              Open the calendar in a new tab
+            </a>
+            <p className="small-text">
+              Or call us at <a href="tel:+12673863343">(267) 386-3343</a>.
+            </p>
           </div>
-
-          <form className="booking-form" noValidate onSubmit={handleSubmit}>
-            <div>
-              <h3 className="heading-5">Your details</h3>
-              <p className="small-text form-intro">15-minute call with a MedBillz billing specialist.</p>
-            </div>
-            <FormField id="booking-name" name="name" label="Your name" autoComplete="name" required />
-            <FormField id="booking-email" name="email" type="email" label="Work email" autoComplete="email" required />
-            <FormField id="booking-phone" name="phone" type="tel" label="Phone" autoComplete="tel" required />
-            <FormField id="booking-practice" name="practice" label="Practice name" autoComplete="organization" />
-            <Button type="submit" className="w-full" disabled={sending}>
-              Confirm booking
-            </Button>
-          </form>
-        </div>
-      )}
+        )}
+        {script !== "loading" && (
+          <iframe
+            ref={frameRef}
+            src={BOOKING_WIDGET}
+            title="Book a 15-minute call with a MedBillz billing specialist"
+            allow="payment"
+            scrolling={autoHeight ? "no" : "auto"}
+            className={cn("booking-frame", !autoHeight && "booking-frame-fixed")}
+            onLoad={() => !autoHeight && setSized(true)}
+          />
+        )}
+      </div>
+      <Script src={EMBED_SCRIPT} onReady={() => setScript("ready")} onError={() => setScript("failed")} />
     </div>
   );
 }

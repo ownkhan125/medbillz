@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import Button from "@/components/ui/Button";
 import FormField from "@/components/ui/FormField";
+import HoneypotField from "@/components/ui/HoneypotField";
 import FormSuccess from "@/components/ui/FormSuccess";
 import { submitForm } from "@/lib/submitForm";
 
@@ -46,6 +47,7 @@ export default function AuditRequestForm() {
         </FormSuccess>
       ) : (
         <form className="form-grid" noValidate onSubmit={handleSubmit}>
+          <HoneypotField />
           <FormField label="Your name" name="name" placeholder="Dr. Jane Smith" autoComplete="name" required />
           <FormField
             label="Practice name"

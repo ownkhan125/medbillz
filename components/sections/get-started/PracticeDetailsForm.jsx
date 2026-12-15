@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import Button from "@/components/ui/Button";
 import FormField from "@/components/ui/FormField";
+import HoneypotField from "@/components/ui/HoneypotField";
 import FormSuccess from "@/components/ui/FormSuccess";
 import { submitForm } from "@/lib/submitForm";
 
@@ -71,6 +72,7 @@ export default function PracticeDetailsForm() {
             Tell us about your medical practice so we can customize your audit.
           </p>
           <form className="form-grid mt-8" noValidate onSubmit={handleSubmit}>
+            <HoneypotField />
             <FormField
               label="Practice / Organization Name"
               name="practice"
@@ -136,6 +138,7 @@ export default function PracticeDetailsForm() {
               label="Additional Notes or Specific Software (e.g. Kareo, AdvancedMD, Athena, Epic)"
               name="notes"
               as="textarea"
+              maxLength={3000}
               placeholder="Share any specific notes about your practice..."
               className="form-field-wide"
             />

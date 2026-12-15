@@ -64,7 +64,8 @@ medbillz/
 │   │   ├── ServiceMosaic.jsx     # Service tiles fly in on scroll
 │   │   ├── YouTubeVideo.jsx      # Video that loads only when clicked
 │   │   ├── FormField.jsx, FormSuccess.jsx   # Form field, message after sending
-│   │   └── BookingButton.jsx, BookingDialog.jsx, BookingCalendar.jsx   # Book a call popup
+│   │   ├── HoneypotField.jsx     # Hidden trap field against spam bots (in every form)
+│   │   └── BookingButton.jsx, BookingDialog.jsx   # Book a call popup (GoHighLevel calendar)
 │   ├── layout/               # Parts shown on every page
 │   │   ├── Header.jsx, NavDropdown.jsx, NavMenuLink.jsx, MobileMenu.jsx
 │   │   ├── HeaderFrame.jsx       # <header>: clear over the dark hero (list of paths)
@@ -94,7 +95,9 @@ medbillz/
 │   ├── getChapterTop.js      # Pin offset below the results chapter index
 │   ├── submitForm.js         # Sends a form to the site's form route (api/forms)
 │   ├── formWebhooks.js       # Webhook address of each form (from .env)
-│   ├── getOpenSlots.js       # Call times from NEXT_PUBLIC_BOOKING_SLOTS_ENDPOINT (not set yet)
+│   ├── formFields.js         # Fields each form may send, their limits, the check
+│   ├── rateLimit.js          # Counts requests per visitor (form route)
+│   ├── settings.js           # Form submit limits, read from .env
 │   ├── gsap.js               # GSAP + plugins, getHeaderHeight(), registered once
 │   └── whenIdle.js           # Runs slow preparation work when the browser is idle
 │
@@ -150,6 +153,10 @@ medbillz/
 | Animation speed or behavior     | `components/animations/` + `styles/animations.css` |
 | Stacking (scale, shade, pins)   | `components/animations/StackDeck.jsx`         |
 | Where a form is sent (webhook)  | `.env` + `lib/formWebhooks.js`               |
+| A new field in a form           | the form + its name in `lib/formFields.js`   |
+| Security headers, allowed outside services | `next.config.mjs`              |
+| Form submit limits              | `.env` (see "Settings" below)                 |
+| Booking calendar (popup)        | `BOOKING_WIDGET` in `components/ui/BookingDialog.jsx` |
 | Page title for Google (SEO)     | `metadata` in `app/layout.js` or the page file |
 
 ## Project rules
@@ -510,6 +517,32 @@ it stays hidden.
   </Container>
 </Panel>
 ```
+
+### 11. Security
+
+- Forms are sent to the site's own route (`app/api/forms/[form]/route.js`),
+  never straight to the CRM, so webhook addresses stay on the server. The
+  route checks the origin, a rate limit per visitor and for the whole site,
+  type and size, and only passes on the fields listed in
+  `lib/formFields.js`. Every form has a `<HoneypotField />`.
+- `next.config.mjs` sends security headers on every page, including a
+  Content Security Policy. A new outside service (script, iframe, API) must
+  be added there, or the browser blocks it.
+- Secrets live only in `.env` (never committed). Only server code reads them;
+  never put a secret in a `NEXT_PUBLIC_` variable.
+
+## Settings (.env)
+
+Secrets and the form submit limits live in `.env` (on the host: its
+environment variables). `lib/settings.js` reads the limits; an empty or
+wrong value falls back to the default. Restart the site after a change.
+
+| Variable | Default | What it does |
+| -------- | ------- | ------------ |
+| `CONTACT_FORM_WEBHOOK`, `AUDIT_FORM_WEBHOOK`, `GETSTARTED_FORM_WEBHOOK` | - | Where each form is sent (secret) |
+| `FORM_LIMIT_PER_VISITOR` | 5 | Forms one visitor (IP) may send in the time window |
+| `FORM_LIMIT_PER_SITE` | 20 | Forms the whole site passes on in the time window |
+| `FORM_LIMIT_WINDOW_MINUTES` | 10 | Length of the time window, in minutes |
 
 ## How to add things
 
