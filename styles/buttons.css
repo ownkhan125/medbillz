@@ -78,7 +78,6 @@
   .btn-primary {
     background-color: var(--color-primary);
     background-image:
-      var(--texture-grain),
       linear-gradient(
         160deg,
         var(--color-navy-600) 0%,

@@ -154,14 +154,3 @@
 :root {
   --texture-paper: url("/images/texture-paper.png");
 }
-
-/*
-  GRAIN TEXTURE
-  Fine light and dark grain (public/images/texture-grain.png) for navy or
-  dark backgrounds: dark panels, hero, footer, top bar and navy buttons. It
-  sits on top of the color, so it always matches it. Never on glass cards.
-  Use in CSS: background-image: var(--texture-grain);
-*/
-:root {
-  --texture-grain: url("/images/texture-grain.png");
-}

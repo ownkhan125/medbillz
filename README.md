@@ -383,13 +383,10 @@ top highlight. It lifts 2px on hover and presses down on click.
 **Shadows**: Tailwind's `shadow-sm` ... `shadow-2xl`, plus the brand
 `shadow-elegant` (soft navy).
 
-**Background**: solid role colors with a texture on top, both small PNG
-tiles in `styles/theme.css`:
-
-- `--texture-paper`: light paper grain, set once on `.site-main` (light panels).
-- `--texture-grain`: fine noise grain on navy or dark backgrounds (dark
-  panels, hero, footer, top bar, navy buttons). Add it with
-  `background-image: var(--texture-grain)`. Never on glass cards.
+**Background**: solid role colors. Light panels get a light paper grain
+(`--texture-paper`, a small PNG tile in `styles/theme.css`, set once on
+`.site-main`). Navy and dark backgrounds (dark panels, hero, footer, top bar,
+navy buttons) stay solid, with no texture.
 
 The hero is the only panel with a pattern: a navy mesh gradient in the theme
 colors (navy and lime) with a honeycomb pattern (`styles/hero.css`). The

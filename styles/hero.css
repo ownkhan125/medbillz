@@ -5,7 +5,7 @@
   - <BentoTile />     .bento-cell (one linked cell of the mosaic)
   - <LogoChip />      .logo-card (one software logo)
 
-  Background: a navy mesh gradient in the theme colors with grain on top, and
+  Background: a navy mesh gradient in the theme colors, and
   a honeycomb pattern (::before) that is strongest behind the mosaic. All of
   it is static, so it is drawn once and costs nothing while scrolling.
 
@@ -28,7 +28,6 @@
     padding-top: calc(var(--header-height) + 2.5rem);
     background-color: var(--color-navy-950);
     background-image:
-      var(--texture-grain),
       radial-gradient(60% 70% at 8% 0%, color-mix(in srgb, var(--color-navy-600) 75%, transparent), transparent 70%),
       radial-gradient(45% 55% at 85% 22%, color-mix(in srgb, var(--color-lime-400) 24%, transparent), transparent 70%),
       radial-gradient(55% 60% at 70% 88%, color-mix(in srgb, var(--color-navy-500) 55%, transparent), transparent 70%),
